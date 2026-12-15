@@ -1,0 +1,2680 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f7fa" id="metaThemeColor" />
+  <meta name="description" content="Novel Reader — Aplikasi pembaca novel digital umum yang ringan, bersih, fokus membaca, dan 100% offline." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Novel Reader" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Novel Reader — Pembaca Novel Digital</title>
+  <style>
+    /* ===================================================== */
+    /* NOVEL READER v1.0 — 2 FRESH LITERARY THEMES           */
+    /* Theme 1 (Default): Kertas (Ivory & Deep Teal-Navy)    */
+    /* Theme 2: Malam (Midnight Slate & Soft Cyan-Amber)     */
+    /* ===================================================== */
+    :root {
+      --bg: #f3f5f8;
+      --bg-radial-1: rgba(15, 118, 110, 0.09);
+      --bg-radial-2: rgba(30, 58, 95, 0.08);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-elevated: #edf1f6;
+      --input-bg: #f8fafc;
+      --border: rgba(30, 58, 95, 0.14);
+      --border-strong: rgba(30, 58, 95, 0.24);
+      --text: #162231;
+      --text-soft: #3b4b60;
+      --text-muted: #64748b;
+      --primary: #0f766e;
+      --primary-2: #115e59;
+      --primary-soft: rgba(15, 118, 110, 0.11);
+      --primary-glow: rgba(15, 118, 110, 0.25);
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.12);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.11);
+      --purple: #6d28d9;
+      --purple-soft: rgba(109, 40, 217, 0.11);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --radius-xl: 18px;
+      --radius-lg: 13px;
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.07), 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    body.app-theme-night {
+      --bg: #0b111e;
+      --bg-radial-1: rgba(20, 184, 166, 0.14);
+      --bg-radial-2: rgba(56, 189, 248, 0.10);
+      --surface: rgba(17, 25, 42, 0.93);
+      --surface-solid: #11192a;
+      --surface-elevated: #1c2942;
+      --input-bg: #0d1525;
+      --border: rgba(148, 163, 184, 0.17);
+      --border-strong: rgba(148, 163, 184, 0.30);
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --text-muted: #8b9bb8;
+      --primary: #14b8a6;
+      --primary-2: #0d9488;
+      --primary-soft: rgba(20, 184, 166, 0.15);
+      --primary-glow: rgba(20, 184, 166, 0.30);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.15);
+      --purple: #a78bfa;
+      --purple-soft: rgba(167, 139, 250, 0.15);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.15);
+      --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 0%, var(--bg-radial-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 8%, var(--bg-radial-2) 0%, transparent 42%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 15px 14px 80px;
+    }
+
+    /* HEADER & NEW LOGO */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 2px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-logo {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      background: linear-gradient(150deg, #1e3a5f 0%, #0f766e 100%);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 250, 240, 0.28);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .ver-tag {
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .tagline-text {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .hero-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .app-theme-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+
+    .app-theme-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .app-theme-btn.active {
+      background: linear-gradient(135deg, #1e3a5f 0%, #0f766e 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.28);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .btn-install-pwa {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #ffffff;
+      font-size: 0.73rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* 3-TAB NAVIGATION */
+    .nav-3tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 8px;
+      z-index: 40;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    #nav-paste.active {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+    #nav-dialog.active {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(109, 40, 217, 0.28);
+    }
+    #nav-library.active {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(30, 58, 95, 0.30);
+    }
+
+    .nav-btn:not(.active):hover { color: var(--text); background: var(--surface-elevated); }
+
+    .tab-panel { display: none; animation: fadeSlide 0.18s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(5px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* CARDS & BUTTONS */
+    .card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 17px;
+      margin-bottom: 15px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .pill.ok { background: var(--primary-soft); color: var(--primary); border-color: rgba(15, 118, 110, 0.32); }
+    .pill.warn { background: var(--accent-soft); color: var(--accent); border-color: rgba(217, 119, 6, 0.32); }
+    .pill.info { background: var(--info-soft); color: var(--info); border-color: rgba(2, 132, 199, 0.32); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); border-color: rgba(109, 40, 217, 0.32); }
+
+    button { font-family: inherit; cursor: pointer; }
+    .btn-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      color: var(--text-soft);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      transition: all 0.14s ease;
+    }
+    .btn-mini:hover:not(:disabled) { border-color: var(--primary); color: var(--text); }
+    .btn-mini:active:not(:disabled) { transform: scale(0.96); }
+    .btn-mini:disabled { opacity: 0.36; cursor: not-allowed; }
+    .btn-mini.primary-solid { background: linear-gradient(135deg, #0f766e 0%, #0d9488 100%); border-color: transparent; color: #ffffff; font-weight: 800; }
+    .btn-mini.accent-solid { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); border-color: transparent; color: #ffffff; font-weight: 800; }
+    .btn-mini.primary { background: var(--primary-soft); border-color: rgba(15, 118, 110, 0.36); color: var(--primary); }
+    .btn-mini.accent { background: var(--accent-soft); border-color: rgba(217, 119, 6, 0.36); color: var(--accent); }
+    .btn-mini.info { background: var(--info-soft); border-color: rgba(2, 132, 199, 0.36); color: var(--info); }
+    .btn-mini.purple { background: var(--purple-soft); border-color: rgba(109, 40, 217, 0.36); color: var(--purple); }
+    .btn-mini.danger { background: var(--danger-soft); border-color: rgba(220, 38, 38, 0.34); color: var(--danger); }
+
+    /* INPUTS */
+    textarea, input[type="text"], select {
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.87rem;
+      outline: none;
+      transition: border-color 0.16s, box-shadow 0.16s;
+      font-family: inherit;
+    }
+    textarea:focus, input[type="text"]:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    .field-label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; }
+
+    .paste-editor {
+      min-height: 280px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      padding: 14px;
+      border-radius: 13px;
+      resize: vertical;
+    }
+
+    .native-file-btn {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      background: var(--input-bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 7px 10px;
+      cursor: pointer;
+    }
+    .native-file-btn::file-selector-button {
+      margin-right: 10px;
+      padding: 5px 11px;
+      border-radius: 7px;
+      border: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* SAVE PANEL */
+    .save-episode-box {
+      margin-top: 14px;
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(15, 118, 110, 0.30);
+      border-radius: 15px;
+      padding: 14px;
+    }
+    .save-episode-box.edit-mode {
+      background: var(--accent-soft);
+      border-color: rgba(217, 119, 6, 0.45);
+    }
+
+    .ep-form-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.9fr 1.6fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 620px) {
+      .ep-form-grid { grid-template-columns: 1fr 1fr; }
+      .ep-form-grid .col-title { grid-column: 1 / -1; }
+    }
+
+    .btn-save-ep {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a5f 100%);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 18px var(--primary-glow);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-save-ep:hover { filter: brightness(1.06); }
+    .btn-save-ep:active { transform: scale(0.985); }
+    .btn-save-ep.accent-mode {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+    }
+
+    /* LIBRARY LIST */
+    .lib-search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .lib-search-row input { flex: 1; min-width: 180px; }
+
+    .ep-group-block { margin-bottom: 16px; }
+    .ep-group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border-radius: 11px;
+      background: linear-gradient(90deg, var(--primary-soft) 0%, transparent 100%);
+      border-left: 4px solid var(--primary);
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .chap-list-grid { display: flex; flex-direction: column; gap: 8px; }
+
+    .chap-item-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      transition: border-color 0.16s ease;
+    }
+    .chap-item-card:hover { border-color: var(--primary); }
+    .chap-click-area { flex: 1; min-width: 200px; cursor: pointer; }
+    .chap-badges-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 5px; }
+    .chap-item-title { font-size: 0.96rem; font-weight: 800; color: var(--text); line-height: 1.3; }
+    .chap-item-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 3px; }
+
+    .chap-simple-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .chap-simple-row:hover { border-color: var(--primary); transform: translateY(-1px); }
+    .chap-simple-row:active { transform: scale(0.985); }
+    .chap-simple-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .chap-simple-title {
+      font-size: 0.90rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chap-simple-right { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .chap-simple-arrow { font-size: 1.05rem; font-weight: 900; color: var(--text-muted); }
+
+    .empty-library { text-align: center; padding: 28px 14px; color: var(--text-muted); font-size: 0.85rem; }
+
+    /* DIALOG CUSTOMIZER */
+    .modal-section {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+    .dlg-pill-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .dlg-opt-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface-solid);
+      color: var(--text-soft);
+      padding: 6px 11px;
+      border-radius: 9px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .dlg-opt-btn.active {
+      background: linear-gradient(135deg, #6d28d9 0%, #7c3aed 100%);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .char-roster-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+    }
+    .char-chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0; }
+    .char-chip-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--chip-col, #0284c7);
+      background: var(--surface-solid);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .char-chip-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--chip-col, #0284c7);
+      flex-shrink: 0;
+    }
+    .char-chip-del { margin-left: 2px; opacity: 0.6; font-size: 0.86rem; padding: 0 2px; }
+    .char-chip-del:hover { opacity: 1; color: var(--danger); }
+    .char-add-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .char-add-row input { flex: 1; min-width: 140px; padding: 7px 10px; font-size: 0.8rem; }
+
+    .dlg-preview-wrap {
+      border-radius: 13px;
+      padding: 13px 15px;
+      border: 1px solid rgba(114, 93, 70, 0.28);
+      --r-bg: #f4ecd8;
+      --r-page: #faf3e1;
+      --r-text: #2c2117;
+      --r-muted: #725d46;
+      --r-accent: #0f766e;
+      --r-border: rgba(114, 93, 70, 0.24);
+      background: var(--r-page);
+      color: var(--r-text);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.92rem;
+      line-height: 1.72;
+    }
+    .dlg-preview-wrap.preview-dark {
+      --r-bg: #12151e;
+      --r-page: #171c28;
+      --r-text: #e5e2d9;
+      --r-muted: #94a3b8;
+      --r-accent: #2dd4bf;
+      --r-border: rgba(148, 163, 184, 0.22);
+      border-color: rgba(148, 163, 184, 0.25);
+    }
+    .dlg-preview-wrap p { margin: 0 0 0.7em; padding: 2px 4px; border-radius: 6px; }
+    .dlg-preview-wrap p:last-child { margin-bottom: 0; }
+
+    /* DIALOGUE STYLES + 10 CHARACTER COLORS */
+    .dlg-scope {
+      --dlg-accent: var(--r-accent);
+      --dlg-bg: rgba(15, 118, 110, 0.08);
+      --dlg-border: rgba(15, 118, 110, 0.28);
+    }
+    .theme-dark .dlg-scope, .theme-amoled .dlg-scope, .theme-slate .dlg-scope, .dlg-preview-wrap.preview-dark {
+      --dlg-bg: rgba(255, 255, 255, 0.055);
+      --dlg-border: rgba(255, 255, 255, 0.22);
+    }
+
+    .dlg-scope.dlg-style-bar p.dlg-para {
+      text-indent: 0 !important; text-align: left;
+      background: var(--dlg-bg); border-left: 3.5px solid var(--dlg-accent);
+      border-radius: 3px 10px 10px 3px; padding: 6px 12px; margin: 0.55em 0 0.72em;
+    }
+    .dlg-scope.dlg-style-card p.dlg-para {
+      text-indent: 0 !important; text-align: left;
+      background: var(--dlg-bg); border: 1px solid var(--dlg-border);
+      border-radius: 12px; padding: 8px 13px 8px 26px; margin: 0.6em 0 0.78em; position: relative;
+    }
+    .dlg-scope.dlg-style-card p.dlg-para::before {
+      content: "❝"; position: absolute; left: 8px; top: 5px; font-size: 1.05em; color: var(--dlg-accent); opacity: 0.85;
+    }
+    .dlg-scope.dlg-style-bubble p.dlg-para {
+      text-indent: 0 !important; text-align: left !important;
+      background: var(--dlg-bg); border: 1px solid var(--dlg-border); border-left: 3.5px solid var(--dlg-accent);
+      border-radius: 4px 16px 16px 16px; padding: 7px 13px; margin: 0.55em 14px 0.72em 0;
+    }
+    .dlg-scope.dlg-style-bubble p.dlg-para.dlg-alt {
+      border-left: 1px solid var(--dlg-border); border-right: 3.5px solid var(--dlg-accent);
+      border-radius: 16px 4px 16px 16px; margin: 0.55em 0 0.72em 14px;
+    }
+    .dlg-scope.dlg-style-bar .dlg-quote-span,
+    .dlg-scope.dlg-style-card .dlg-quote-span,
+    .dlg-scope.dlg-style-bubble .dlg-quote-span { color: var(--dlg-accent); font-weight: 600; }
+
+    .dlg-auto-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.67em; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--dlg-accent); background: var(--dlg-badge-bg, rgba(0,0,0,0.05));
+      border: 1px solid var(--dlg-border); padding: 1px 7px; border-radius: 999px;
+      margin-right: 7px; vertical-align: 1px; line-height: 1.45; user-select: none;
+    }
+    .dlg-auto-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--dlg-accent); }
+
+    .dlg-scope p.char-c0 { --dlg-accent: #0369a1; --dlg-bg: rgba(3, 105, 161, 0.08);   --dlg-border: rgba(3, 105, 161, 0.30);   --dlg-badge-bg: rgba(3, 105, 161, 0.11); }
+    .dlg-scope p.char-c1 { --dlg-accent: #be123c; --dlg-bg: rgba(190, 18, 60, 0.075);  --dlg-border: rgba(190, 18, 60, 0.30);   --dlg-badge-bg: rgba(190, 18, 60, 0.11); }
+    .dlg-scope p.char-c2 { --dlg-accent: #047857; --dlg-bg: rgba(4, 120, 87, 0.08);    --dlg-border: rgba(4, 120, 87, 0.30);    --dlg-badge-bg: rgba(4, 120, 87, 0.11); }
+    .dlg-scope p.char-c3 { --dlg-accent: #b45309; --dlg-bg: rgba(180, 83, 9, 0.085);   --dlg-border: rgba(180, 83, 9, 0.32);    --dlg-badge-bg: rgba(180, 83, 9, 0.12); }
+    .dlg-scope p.char-c4 { --dlg-accent: #6d28d9; --dlg-bg: rgba(109, 40, 217, 0.08);  --dlg-border: rgba(109, 40, 217, 0.30);  --dlg-badge-bg: rgba(109, 40, 217, 0.11); }
+    .dlg-scope p.char-c5 { --dlg-accent: #0f766e; --dlg-bg: rgba(15, 118, 110, 0.08);  --dlg-border: rgba(15, 118, 110, 0.30);  --dlg-badge-bg: rgba(15, 118, 110, 0.11); }
+    .dlg-scope p.char-c6 { --dlg-accent: #c2410c; --dlg-bg: rgba(194, 65, 12, 0.08);   --dlg-border: rgba(194, 65, 12, 0.30);   --dlg-badge-bg: rgba(194, 65, 12, 0.11); }
+    .dlg-scope p.char-c7 { --dlg-accent: #3730a3; --dlg-bg: rgba(55, 48, 163, 0.08);   --dlg-border: rgba(55, 48, 163, 0.30);   --dlg-badge-bg: rgba(55, 48, 163, 0.11); }
+    .dlg-scope p.char-c8 { --dlg-accent: #a21caf; --dlg-bg: rgba(162, 28, 175, 0.075); --dlg-border: rgba(162, 28, 175, 0.30);  --dlg-badge-bg: rgba(162, 28, 175, 0.11); }
+    .dlg-scope p.char-c9 { --dlg-accent: #4d7c0f; --dlg-bg: rgba(77, 124, 15, 0.08);   --dlg-border: rgba(77, 124, 15, 0.30);   --dlg-badge-bg: rgba(77, 124, 15, 0.11); }
+
+    .theme-dark .dlg-scope p.char-c0, .theme-amoled .dlg-scope p.char-c0, .theme-slate .dlg-scope p.char-c0, .dlg-preview-wrap.preview-dark p.char-c0 { --dlg-accent: #38bdf8; --dlg-bg: rgba(56, 189, 248, 0.10);  --dlg-border: rgba(56, 189, 248, 0.36);  --dlg-badge-bg: rgba(56, 189, 248, 0.16); }
+    .theme-dark .dlg-scope p.char-c1, .theme-amoled .dlg-scope p.char-c1, .theme-slate .dlg-scope p.char-c1, .dlg-preview-wrap.preview-dark p.char-c1 { --dlg-accent: #fb7185; --dlg-bg: rgba(251, 113, 133, 0.10); --dlg-border: rgba(251, 113, 133, 0.36); --dlg-badge-bg: rgba(251, 113, 133, 0.16); }
+    .theme-dark .dlg-scope p.char-c2, .theme-amoled .dlg-scope p.char-c2, .theme-slate .dlg-scope p.char-c2, .dlg-preview-wrap.preview-dark p.char-c2 { --dlg-accent: #34d399; --dlg-bg: rgba(52, 211, 153, 0.10);  --dlg-border: rgba(52, 211, 153, 0.36);  --dlg-badge-bg: rgba(52, 211, 153, 0.16); }
+    .theme-dark .dlg-scope p.char-c3, .theme-amoled .dlg-scope p.char-c3, .theme-slate .dlg-scope p.char-c3, .dlg-preview-wrap.preview-dark p.char-c3 { --dlg-accent: #fbbf24; --dlg-bg: rgba(251, 191, 36, 0.10);  --dlg-border: rgba(251, 191, 36, 0.36);  --dlg-badge-bg: rgba(251, 191, 36, 0.16); }
+    .theme-dark .dlg-scope p.char-c4, .theme-amoled .dlg-scope p.char-c4, .theme-slate .dlg-scope p.char-c4, .dlg-preview-wrap.preview-dark p.char-c4 { --dlg-accent: #c4b5fd; --dlg-bg: rgba(196, 181, 253, 0.10); --dlg-border: rgba(196, 181, 253, 0.36); --dlg-badge-bg: rgba(196, 181, 253, 0.16); }
+    .theme-dark .dlg-scope p.char-c5, .theme-amoled .dlg-scope p.char-c5, .theme-slate .dlg-scope p.char-c5, .dlg-preview-wrap.preview-dark p.char-c5 { --dlg-accent: #2dd4bf; --dlg-bg: rgba(45, 212, 191, 0.10);  --dlg-border: rgba(45, 212, 191, 0.36);  --dlg-badge-bg: rgba(45, 212, 191, 0.16); }
+    .theme-dark .dlg-scope p.char-c6, .theme-amoled .dlg-scope p.char-c6, .theme-slate .dlg-scope p.char-c6, .dlg-preview-wrap.preview-dark p.char-c6 { --dlg-accent: #fb923c; --dlg-bg: rgba(251, 146, 60, 0.10);  --dlg-border: rgba(251, 146, 60, 0.36);  --dlg-badge-bg: rgba(251, 146, 60, 0.16); }
+    .theme-dark .dlg-scope p.char-c7, .theme-amoled .dlg-scope p.char-c7, .theme-slate .dlg-scope p.char-c7, .dlg-preview-wrap.preview-dark p.char-c7 { --dlg-accent: #818cf8; --dlg-bg: rgba(129, 140, 248, 0.10); --dlg-border: rgba(129, 140, 248, 0.36); --dlg-badge-bg: rgba(129, 140, 248, 0.16); }
+    .theme-dark .dlg-scope p.char-c8, .theme-amoled .dlg-scope p.char-c8, .theme-slate .dlg-scope p.char-c8, .dlg-preview-wrap.preview-dark p.char-c8 { --dlg-accent: #e879f9; --dlg-bg: rgba(232, 121, 249, 0.10); --dlg-border: rgba(232, 121, 249, 0.36); --dlg-badge-bg: rgba(232, 121, 249, 0.16); }
+    .theme-dark .dlg-scope p.char-c9, .theme-amoled .dlg-scope p.char-c9, .theme-slate .dlg-scope p.char-c9, .dlg-preview-wrap.preview-dark p.char-c9 { --dlg-accent: #a3e635; --dlg-bg: rgba(163, 230, 53, 0.10);  --dlg-border: rgba(163, 230, 53, 0.36);  --dlg-badge-bg: rgba(163, 230, 53, 0.16); }
+
+    /* FAVORITE QUOTES */
+    .quotes-list { display: flex; flex-direction: column; gap: 9px; }
+    .quote-card {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-left: 3.5px solid var(--accent);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .quote-card-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.9rem; line-height: 1.6; color: var(--text); font-style: italic; margin-bottom: 8px;
+    }
+    .quote-card-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 0.72rem; color: var(--text-muted);
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 9500;
+      background: rgba(8, 15, 28, 0.72);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      width: 100%; max-width: 580px; max-height: 86vh; overflow-y: auto;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px; padding: 17px; color: var(--text);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===================================================== */
+    /* CLEAN FULLSCREEN READER OVERLAY                       */
+    /* ===================================================== */
+    .reader-overlay {
+      position: fixed; inset: 0; z-index: 9000;
+      display: flex; flex-direction: column;
+      transition: background-color 0.22s ease, color 0.22s ease;
+      --r-bg: #f4ecd8; --r-page: #faf3e1; --r-surface: #ebe0c6;
+      --r-text: #2c2117; --r-muted: #725d46; --r-accent: #0f766e;
+      --r-border: rgba(114, 93, 70, 0.25); --r-highlight: rgba(15, 118, 110, 0.14);
+      --r-desk: #d9ccb0; --r-bubble: rgba(15, 118, 110, 0.08);
+      background: var(--r-bg); color: var(--r-text); user-select: text;
+    }
+    .reader-overlay.css-landscape {
+      position: fixed; top: 0; left: 0;
+      width: 100vh; width: 100dvh; height: 100vw; height: 100dvw;
+      transform: rotate(90deg) translateY(-100%); transform-origin: top left; inset: auto;
+    }
+    .reader-overlay.zen-hide .r-control-bar,
+    .reader-overlay.zen-hide .r-bottom-bar { display: none; }
+
+    /* 6 READING PAPER THEMES */
+    .reader-overlay.theme-sepia  { --r-bg: #f4ecd8; --r-page: #faf3e1; --r-surface: #ebe0c6; --r-text: #2c2117; --r-muted: #725d46; --r-accent: #0f766e; --r-desk: #d9ccb0; --r-border: rgba(114,93,70,0.25); --r-highlight: rgba(15,118,110,0.14); --r-bubble: rgba(15,118,110,0.08); }
+    .reader-overlay.theme-light  { --r-bg: #ffffff; --r-page: #ffffff; --r-surface: #f1f5f9; --r-text: #1e293b; --r-muted: #64748b; --r-accent: #0f766e; --r-desk: #e2e8f0; --r-border: rgba(100,116,139,0.24); --r-highlight: rgba(15,118,110,0.14); --r-bubble: rgba(15,118,110,0.08); }
+    .reader-overlay.theme-matcha { --r-bg: #e5efe3; --r-page: #eff6ed; --r-surface: #d6e7d3; --r-text: #1c2b1e; --r-muted: #4b694f; --r-accent: #15803d; --r-desk: #c8dec5; --r-border: rgba(75,105,79,0.25); --r-highlight: rgba(21,128,61,0.14); --r-bubble: rgba(21,128,61,0.08); }
+    .reader-overlay.theme-dark   { --r-bg: #12151e; --r-page: #171c28; --r-surface: #1b2130; --r-text: #e5e2d9; --r-muted: #94a3b8; --r-accent: #2dd4bf; --r-desk: #090c12; --r-border: rgba(148,163,184,0.22); --r-highlight: rgba(45,212,191,0.18); --r-bubble: rgba(45,212,191,0.10); }
+    .reader-overlay.theme-amoled { --r-bg: #000000; --r-page: #0a0a0d; --r-surface: #111115; --r-text: #d4d4d8; --r-muted: #71717a; --r-accent: #fbbf24; --r-desk: #000000; --r-border: rgba(255,255,255,0.15); --r-highlight: rgba(251,191,36,0.16); --r-bubble: rgba(251,191,36,0.10); }
+    .reader-overlay.theme-slate  { --r-bg: #0e1a2b; --r-page: #132238; --r-surface: #162944; --r-text: #d7e5f5; --r-muted: #7f9ec0; --r-accent: #38bdf8; --r-desk: #08101c; --r-border: rgba(125,211,252,0.22); --r-highlight: rgba(56,189,248,0.18); --r-bubble: rgba(56,189,248,0.10); }
+
+    .r-progress-track { height: 4px; width: 100%; background: var(--r-border); flex-shrink: 0; }
+    .r-progress-fill { height: 100%; width: 0%; background: var(--r-accent); transition: width 0.15s ease; }
+
+    .r-control-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 7px;
+      padding: 9px 13px; background: var(--r-surface); border-bottom: 1px solid var(--r-border);
+      flex-wrap: wrap; flex-shrink: 0;
+    }
+
+    .r-btn {
+      border: 1px solid var(--r-border); background: transparent; color: var(--r-text);
+      padding: 6px 9px; border-radius: 9px; font-size: 0.75rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .r-btn:hover:not(:disabled) { border-color: var(--r-accent); color: var(--r-accent); }
+    .r-btn.active { background: var(--r-accent); color: #ffffff; border-color: var(--r-accent); }
+    .r-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .r-btn.danger-r { border-color: rgba(220, 38, 38, 0.42); color: #ef4444; }
+
+    /* SETTINGS POPUP */
+    .r-popup-backdrop { position: absolute; inset: 0; z-index: 9035; background: rgba(0,0,0,0.24); }
+    .r-settings-drawer {
+      position: absolute; top: 56px; right: 10px; z-index: 9040;
+      width: min(92%, 370px); max-height: calc(100% - 110px);
+      display: flex; flex-direction: column;
+      background: var(--r-surface); border: 1.5px solid var(--r-accent);
+      border-radius: 17px; box-shadow: 0 18px 46px rgba(0,0,0,0.38); overflow: hidden;
+    }
+    .r-popup-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 13px; border-bottom: 1px solid var(--r-border); flex-shrink: 0;
+    }
+    .r-popup-head strong { font-size: 0.83rem; font-weight: 900; color: var(--r-accent); }
+    .r-popup-hide-btn {
+      border: 1px solid var(--r-accent); background: var(--r-highlight); color: var(--r-text);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; cursor: pointer;
+    }
+    .r-popup-scroll { overflow-y: auto; padding: 12px 13px 15px; flex: 1; }
+    .mode-cards-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 12px; }
+    .mode-card-btn {
+      text-align: left; border: 1.5px solid var(--r-border); background: rgba(0,0,0,0.04);
+      color: var(--r-text); border-radius: 10px; padding: 7px 8px; cursor: pointer;
+    }
+    .mode-card-btn.active { border-color: var(--r-accent); background: var(--r-highlight); }
+    .mode-card-btn strong { display: block; font-size: 0.74rem; }
+    .mode-card-btn span { display: block; font-size: 0.63rem; color: var(--r-muted); margin-top: 2px; }
+    .r-set-grid { display: flex; flex-direction: column; gap: 11px; }
+    .r-set-lbl { display: block; font-size: 0.68rem; font-weight: 800; color: var(--r-muted); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+    .theme-swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .theme-swatch-btn { border: 2px solid var(--r-border); border-radius: 9px; padding: 6px 4px; font-size: 0.71rem; font-weight: 800; text-align: center; cursor: pointer; }
+    .theme-swatch-btn.active { border-color: #0f766e; box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.35); }
+    .r-pill-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    /* SCROLLABLE STAGE */
+    .reader-scroll-box { flex: 1; overflow-y: auto; padding: 24px 18px 80px; }
+    .reader-article {
+      width: 100%; max-width: 720px; margin: 0 auto;
+      font-family: Georgia, "Times New Roman", serif; font-size: 18px; line-height: 1.85; text-align: left;
+    }
+    .reader-article.dual-col { max-width: 1120px !important; column-count: 2; column-gap: 40px; column-rule: 1px dashed var(--r-border); }
+    .reader-article.dual-col .chap-head-block { column-span: all; }
+
+    .chap-head-block {
+      margin-bottom: 18px; padding-bottom: 11px; border-bottom: 1px dashed var(--r-border);
+    }
+    .chap-head-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--r-accent); margin-bottom: 3px;
+    }
+    .chap-head-title {
+      margin: 0 0 4px; font-size: 1.38em; line-height: 1.25; color: var(--r-text); font-weight: 900;
+    }
+    .chap-head-meta {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.73rem; color: var(--r-muted);
+    }
+
+    .reader-article p, .book-page-inner p {
+      margin: 0 0 1em; padding: 2px 4px; border-radius: 6px; text-align: left !important; break-inside: avoid;
+    }
+    .reader-article.book-indent p, .book-page-inner.book-indent p { margin: 0 0 0.38em; text-indent: 1.6em; }
+    .reader-article p.scene-break, .book-page-inner p.scene-break {
+      text-align: center !important; text-indent: 0 !important; letter-spacing: 0.4em;
+      color: var(--r-accent); font-weight: 800; margin: 1.1em 0;
+    }
+    .reader-article p.tts-active { background: var(--r-highlight); }
+
+    /* NOVEL CHAT MODE */
+    .reader-article.style-chat p.chat-dialogue {
+      background: var(--r-bubble); border-left: 3.5px solid var(--r-accent);
+      border-radius: 4px 14px 14px 14px; padding: 9px 13px; margin: 0.7em 0; text-indent: 0 !important;
+    }
+    .reader-article.style-chat p.chat-dialogue.alt-side {
+      border-left: none; border-right: 3.5px solid var(--r-accent);
+      border-radius: 14px 4px 14px 14px; margin-left: 16px;
+    }
+    .reader-article.style-chat p.chat-dialogue.has-char-color {
+      background: var(--dlg-bg); border-left-color: var(--dlg-accent); border-right-color: var(--dlg-accent);
+    }
+    .reader-article.style-chat p.chat-narration { opacity: 0.88; font-style: italic; padding: 2px 8px; }
+
+    /* PAGINATED 3D BOOK FLIP & CARD SLIDE STAGE */
+    .book-stage-wrap {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 12px; background: var(--r-desk); overflow: hidden;
+      position: relative; perspective: 1800px; touch-action: pan-y;
+    }
+    .book-shell { position: relative; width: 100%; max-width: 720px; height: 100%; transform-style: preserve-3d; }
+    .book-shell.spread-mode { max-width: 1120px !important; }
+    .book-paper {
+      position: relative; width: 100%; height: 100%; background: var(--r-page); color: var(--r-text);
+      border-radius: 4px 12px 12px 4px; border: 1px solid var(--r-border);
+      box-shadow: inset 18px 0 26px -14px rgba(0,0,0,0.18), 4px 0 0 -1px var(--r-page), 5px 0 0 -1px var(--r-border), 0 14px 36px rgba(0,0,0,0.28);
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .book-shell.spread-mode .book-paper { border-radius: 10px; flex-direction: row; }
+    .book-shell.spread-mode .book-paper::after {
+      content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 32px; transform: translateX(-50%);
+      background: linear-gradient(90deg, transparent, rgba(0,0,0,0.18) 50%, transparent); pointer-events: none; z-index: 4;
+    }
+    .book-paper.card-style { border-radius: 15px; box-shadow: 0 12px 28px rgba(0,0,0,0.22); }
+
+    .book-page-pane {
+      flex: 1; height: 100%; padding: 20px 22px 36px 26px;
+      overflow: hidden; position: relative; display: flex; flex-direction: column;
+    }
+    .book-shell.spread-mode .book-page-pane { width: 50%; padding: 20px 26px 34px 26px; }
+    .book-page-inner { flex: 1; overflow: hidden; }
+    .book-page-footer {
+      position: absolute; bottom: 8px; right: 14px; left: 16px;
+      display: flex; justify-content: flex-end; align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.7rem; font-weight: 700; color: var(--r-muted); pointer-events: none;
+    }
+
+    .flip-leaf {
+      position: absolute; inset: 0; z-index: 15; background: var(--r-page); color: var(--r-text);
+      border-radius: 4px 12px 12px 4px; border: 1px solid var(--r-border);
+      transform-origin: left center; backface-visibility: hidden; pointer-events: none; overflow: hidden;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.32);
+    }
+    .book-shell.spread-mode .flip-leaf { left: 50%; width: 50%; border-radius: 0 10px 10px 0; }
+    @keyframes flipLeafNext {
+      0% { transform: rotateY(0deg); opacity: 1; }
+      55% { transform: rotateY(-95deg); filter: brightness(0.84); opacity: 0.96; }
+      100% { transform: rotateY(-172deg); filter: brightness(0.68); opacity: 0; }
+    }
+    @keyframes flipLeafPrev {
+      0% { transform: rotateY(-172deg); filter: brightness(0.68); opacity: 0.15; }
+      45% { transform: rotateY(-85deg); filter: brightness(0.86); opacity: 0.98; }
+      100% { transform: rotateY(0deg); opacity: 1; }
+    }
+    .flip-leaf.anim-flip-next { animation: flipLeafNext 0.45s cubic-bezier(0.32, 0.08, 0.24, 1) forwards; }
+    .flip-leaf.anim-flip-prev { animation: flipLeafPrev 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+
+    @keyframes slideInRight { from { transform: translateX(42px); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+    @keyframes slideInLeft  { from { transform: translateX(-42px); opacity: 0.4; } to { transform: translateX(0); opacity: 1; } }
+    .anim-slide-next { animation: slideInRight 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+    .anim-slide-prev { animation: slideInLeft 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .page-measurer { position: fixed; left: -99999px; top: 0; visibility: hidden; pointer-events: none; }
+
+    .r-bottom-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 13px; background: var(--r-surface); border-top: 1px solid var(--r-border); flex-shrink: 0;
+    }
+
+    .r-zen-fab, .r-corner-fab {
+      position: absolute; top: 11px; z-index: 9025;
+      width: 38px; height: 38px; border-radius: 999px;
+      border: 1.5px solid var(--r-accent); background: var(--r-surface); color: var(--r-text);
+      font-size: 1rem; font-weight: 800; display: none; align-items: center; justify-content: center;
+      box-shadow: 0 5px 16px rgba(0,0,0,0.28); cursor: pointer; opacity: 0.92;
+    }
+    .r-zen-fab { left: 11px; }
+    .r-corner-fab { right: 11px; }
+    .reader-overlay.zen-hide .r-zen-fab,
+    .reader-overlay.zen-hide .r-corner-fab { display: inline-flex; }
+
+    /* QUOTE PICK MODE */
+    .reader-overlay.quote-pick-mode .reader-article p[data-pidx],
+    .reader-overlay.quote-pick-mode .book-page-inner p[data-pidx] {
+      cursor: crosshair !important; outline: 1.5px dashed var(--r-accent); outline-offset: 2px; border-radius: 7px;
+    }
+
+    /* TOAST */
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(90px);
+      background: #0f172a; color: #ffffff; border: 1px solid #14b8a6;
+      padding: 10px 18px; border-radius: 999px; font-size: 0.83rem; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.45); opacity: 0; pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1); z-index: 9999;
+      max-width: 92vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+    .toast.error { border-color: #ef4444; }
+    .hidden { display: none !important; }
+    footer { text-align: center; margin-top: 22px; font-size: 0.74rem; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="13.5" height="20" rx="2.5" fill="#fffaf0"/>
+            <rect x="18.5" y="8" width="13.5" height="20" rx="2.5" fill="#f3ead8"/>
+            <rect x="17" y="8" width="2" height="20" fill="#cbb99e"/>
+            <rect x="6.5" y="12" width="8.5" height="1.8" rx="0.9" fill="#d97706"/>
+            <rect x="6.5" y="16" width="8.5" height="1.6" rx="0.8" fill="#64748b" opacity="0.7"/>
+            <rect x="6.5" y="19.8" width="6.5" height="1.6" rx="0.8" fill="#64748b" opacity="0.55"/>
+            <rect x="21" y="16" width="8.5" height="1.6" rx="0.8" fill="#64748b" opacity="0.7"/>
+            <rect x="21" y="19.8" width="6.5" height="1.6" rx="0.8" fill="#64748b" opacity="0.55"/>
+            <path d="M25.5 7.5H29.5V15L27.5 13.3L25.5 15V7.5Z" fill="#f59e0b"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Novel Reader <span class="ver-tag">v1.0</span></h1>
+          <span class="tagline-text">Pembaca Novel Digital — Ringan, Fokus &amp; Nyaman untuk Semua Judul</span>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="app-theme-switcher" role="group" aria-label="Pilih Tema Aplikasi">
+          <button type="button" class="app-theme-btn active" data-apptheme="paper" onclick="setAppTheme('paper')">&#9728; Kertas</button>
+          <button type="button" class="app-theme-btn" data-apptheme="night" onclick="setAppTheme('night')">&#127769; Malam</button>
+        </div>
+        <button type="button" class="btn-install-pwa hidden" id="btnInstallPwa" onclick="installPWA()">&#11015; Instal App</button>
+        <div class="status-pill"><span class="status-dot"></span><span>Tersimpan Lokal</span></div>
+      </div>
+    </header>
+
+    <!-- 3-TAB NAVIGATION -->
+    <nav class="nav-3tabs" role="tablist">
+      <button type="button" class="nav-btn active" id="nav-paste" onclick="switchMenu('paste')">&#128221; Tempel</button>
+      <button type="button" class="nav-btn" id="nav-dialog" onclick="switchMenu('dialog')">&#128172; Dialog</button>
+      <button type="button" class="nav-btn" id="nav-library" onclick="switchMenu('library')">&#128218; List Novel (<span id="navEpCount">0</span>)</button>
+    </nav>
+
+    <!-- ===================================================== -->
+    <!-- TAB 1: TEMPEL NASKAH + LANGSUNG BACA TERBARU          -->
+    <!-- ===================================================== -->
+    <section class="tab-panel active" id="panel-paste">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">&#128221; Tempel Naskah Cerita</div>
+          <div class="btn-group">
+            <span class="pill ok" id="draftWordPill">0 kata</span>
+            <button type="button" class="btn-mini primary" onclick="pasteToDraft(false)">Tempel Baru</button>
+            <button type="button" class="btn-mini info" onclick="pasteToDraft(true)">+ Sambung</button>
+            <button type="button" class="btn-mini purple" onclick="tidyDraft()">Rapikan</button>
+            <button type="button" class="btn-mini purple" onclick="splitEditorDialogues()">&#9986; Pisah Dialog</button>
+            <button type="button" class="btn-mini hidden" id="btnUndoDraftFmt" onclick="undoDraftFormat()">&#8617; Undo</button>
+            <button type="button" class="btn-mini accent" onclick="loadSampleStory()">Contoh</button>
+            <button type="button" class="btn-mini danger" onclick="clearDraft()">Kosongkan</button>
+          </div>
+        </div>
+
+        <textarea id="draftTextarea" class="paste-editor" placeholder="Tempel isi bab novelmu di sini...&#10;&#10;Isi Judul Novel, Bab, dan Judul Bab di bawah, lalu klik Simpan untuk langsung membacanya." oninput="updateDraftWords()"></textarea>
+
+        <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <span style="font-size:0.75rem; color:var(--text-muted);">Atau muat dari file <strong>.txt / .md</strong>:</span>
+          <div style="flex:1; min-width:200px; max-width:340px;">
+            <input type="file" accept=".txt,.md,text/plain" class="native-file-btn" onchange="importFileToDraft(this)" />
+          </div>
+        </div>
+
+        <div class="save-episode-box" id="saveEpisodeBox">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <strong style="font-size:0.88rem; color:var(--primary);" id="saveBoxHeading">&#10133; Simpan ke Daftar Baca</strong>
+            <button type="button" class="btn-mini hidden" id="btnCancelEdit" onclick="cancelEditMode()">Batal Edit</button>
+          </div>
+
+          <div class="ep-form-grid">
+            <div>
+              <label class="field-label" for="inputNovel">Judul Novel</label>
+              <input type="text" id="inputNovel" list="novelTitlesDatalist" value="Novel Saya" placeholder="Contoh: Bumi, Solo Leveling, dll." />
+              <datalist id="novelTitlesDatalist"></datalist>
+            </div>
+            <div>
+              <label class="field-label" for="inputBab">Bab / Episode</label>
+              <input type="text" id="inputBab" value="Bab 1" placeholder="Bab 1" />
+            </div>
+            <div class="col-title">
+              <label class="field-label" for="inputJudul">Judul Bab (Opsional)</label>
+              <input type="text" id="inputJudul" placeholder="Contoh: Awal Perjalanan" onkeydown="if(event.key==='Enter'){event.preventDefault();saveDraftToList();}" />
+            </div>
+          </div>
+
+          <button type="button" class="btn-save-ep" id="btnSaveEpisode" onclick="saveDraftToList()">
+            <span>&#10003; Simpan ke Daftar Baca</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- LANGSUNG BACA (BAB TERBARU) -->
+      <div class="card hidden" id="pasteLatestCard">
+        <div class="card-head">
+          <div class="card-title">&#128214; Langsung Baca (Bab Terbaru)</div>
+          <span class="pill ok">Terbaru</span>
+        </div>
+        <div id="pasteLatestContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 2: GAYA DIALOG & WARNA KARAKTER                   -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="panel-dialog">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">&#128172; Gaya Dialog &amp; Warna Karakter</div>
+          <span class="pill purple" id="dlgActiveStylePill">Garis Aksen</span>
+        </div>
+
+        <div class="modal-section">
+          <span class="field-label">Pengaturan Utama</span>
+          <div class="dlg-pill-row" style="margin-bottom:10px;">
+            <button type="button" class="dlg-opt-btn active" id="btnEditorAutoChar" onclick="toggleDlgBoolPref('dlgAutoCharColor')">&#127912; Warna Karakter: ON</button>
+            <button type="button" class="dlg-opt-btn active" id="btnEditorCharLabel" onclick="toggleDlgBoolPref('dlgShowSpeakerTag')">&#127991; Label Nama: ON</button>
+            <button type="button" class="dlg-opt-btn active" id="btnEditorAutoSplit" onclick="toggleDlgBoolPref('dlgAutoSplitRead')">&#9986; Pisah Dialog Otomatis: ON</button>
+          </div>
+
+          <span class="field-label">Bentuk Paragraf Dialog</span>
+          <div class="dlg-pill-row" id="editorDlgStyleRow">
+            <button type="button" class="dlg-opt-btn" data-dstyle="bar" onclick="setDlgPref('dlgStyle','bar')">&#9615; Garis Aksen</button>
+            <button type="button" class="dlg-opt-btn" data-dstyle="bubble" onclick="setDlgPref('dlgStyle','bubble')">&#128172; Balon</button>
+            <button type="button" class="dlg-opt-btn" data-dstyle="card" onclick="setDlgPref('dlgStyle','card')">&#10077; Kartu Kutip</button>
+            <button type="button" class="dlg-opt-btn" data-dstyle="none" onclick="setDlgPref('dlgStyle','none')">Standar (Polos)</button>
+          </div>
+        </div>
+
+        <div class="char-roster-box" style="margin-bottom:13px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <strong style="font-size:0.84rem; color:var(--text);">&#127912; Daftar Warna Karakter</strong>
+            <button type="button" class="btn-mini danger" style="padding:5px 9px; font-size:0.72rem;" onclick="resetCharacterColors()">Reset Warna</button>
+          </div>
+          <div style="font-size:0.73rem; color:var(--text-muted); margin-top:4px;">
+            Ketuk nama karakter untuk mengganti warnanya secara otomatis di semua bab.
+          </div>
+          <div class="char-chips-wrap" id="editorCharRoster"></div>
+          <div class="char-add-row">
+            <input type="text" id="customCharNameInput" placeholder="Tambah nama karakter manual (mis. Raka, Elena, Aria)" onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomCharacterName();}" />
+            <button type="button" class="btn-mini primary-solid" style="padding:7px 12px; font-size:0.76rem;" onclick="addCustomCharacterName()">+ Tambah</button>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+            <span class="field-label" style="margin:0;">&#128065; Pratinjau Langsung</span>
+            <button type="button" class="dlg-opt-btn" id="btnTogglePreviewPaper" onclick="toggleDlgPreviewTheme()">&#127769; Kertas Gelap</button>
+          </div>
+          <div class="dlg-preview-wrap dlg-scope dlg-style-bar" id="dlgLivePreview"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- TAB 3: LIST NOVEL & BAB (SIMPEL + POP-UP BACA)        -->
+    <!-- ===================================================== -->
+    <section class="tab-panel" id="panel-library">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">&#128218; List Novel &amp; Bab</div>
+          <div class="btn-group">
+            <span class="pill warn" id="libraryStatsPill">0 bab</span>
+            <button type="button" class="btn-mini primary" onclick="exportNovelBackup()">&#128190; Backup</button>
+            <label class="btn-mini info" style="cursor:pointer;">
+              <span>&#128194; Restore</span>
+              <input type="file" accept=".json,application/json" style="display:none;" onchange="importNovelBackup(this)" />
+            </label>
+            <button type="button" class="btn-mini danger hidden" id="btnClearLibrary" onclick="clearAllChapters()">Hapus Semua</button>
+          </div>
+        </div>
+
+        <div class="lib-search-row">
+          <input type="text" id="librarySearchInput" placeholder="Cari judul novel atau nomor bab..." oninput="renderLibraryList()" />
+        </div>
+
+        <div style="font-size:0.75rem; color:var(--text-muted); margin-bottom:12px;">
+          Ketuk salah satu bab untuk membuka <strong>pop-up menu baca</strong> (Baca dari Awal, Lanjutkan, Edit, atau Hapus).
+        </div>
+
+        <div id="libraryListContainer"></div>
+      </div>
+
+      <!-- KUTIPAN FAVORIT -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">&#128278; Kutipan Favorit</div>
+          <div class="btn-group">
+            <span class="pill warn" id="favQuotesCountPill">0 kutipan</span>
+            <button type="button" class="btn-mini danger hidden" id="btnClearQuotes" onclick="clearAllFavoriteQuotes()">Hapus Semua</button>
+          </div>
+        </div>
+        <div style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
+          Saat membaca, ketuk tombol <strong>&#128278;</strong> di bar bawah lalu ketuk paragraf untuk menyimpan kutipan favorit.
+        </div>
+        <div class="quotes-list" id="favoriteQuotesContainer"></div>
+      </div>
+    </section>
+
+    <footer>
+      <strong>Novel Reader v1.0</strong> &bull; Pembaca Novel Digital Umum &bull; 100% Offline &amp; Bebas Gangguan
+    </footer>
+  </div>
+
+  <!-- POP-UP MENU BACA BAB (LIST NOVEL) -->
+  <div class="modal-backdrop hidden" id="chapActionModalBackdrop" onclick="if(event.target===this)closeChapterActionModal()">
+    <div class="modal-box">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-title" id="chapActionModalTitle" style="font-size:1rem;">&#128214; Menu Baca</div>
+          <div id="chapActionModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Novel · Bab</div>
+        </div>
+        <button type="button" class="btn-mini danger" onclick="closeChapterActionModal()">&#10005; Tutup</button>
+      </div>
+      <div id="chapActionModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- CLEAN FULLSCREEN READER OVERLAY                       -->
+  <!-- ===================================================== -->
+  <div class="reader-overlay theme-sepia hidden" id="readerOverlay">
+    <div class="r-progress-track"><div class="r-progress-fill" id="rProgressFill"></div></div>
+
+    <div class="r-control-bar">
+      <div style="display:flex; align-items:center; gap:7px; min-width:0; flex:1;">
+        <button type="button" class="r-btn danger-r" onclick="closeReader()">&#8592; Kembali</button>
+        <div style="min-width:0;">
+          <div id="rHeaderTitle" style="font-size:0.84rem; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Judul Bab</div>
+          <div id="rHeaderSub" style="font-size:0.69rem; color:var(--r-muted); font-weight:700;">Novel · Bab</div>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button type="button" class="r-btn" id="btnRLandscape" onclick="toggleLandscapeMode()">&#128260; Landscape</button>
+        <button type="button" class="r-btn" id="btnRTts" onclick="toggleRTTS()">&#128266; Dengar</button>
+        <button type="button" class="r-btn" id="btnRAutoScroll" onclick="toggleRAutoScroll()">&#9660; Gulir</button>
+        <button type="button" class="r-btn" onclick="toggleRZen()">Layar Penuh</button>
+        <button type="button" class="r-btn" id="btnRSettings" onclick="toggleRSettings()">&#9881; Tampilan</button>
+      </div>
+    </div>
+
+    <!-- POP-UP TAMPILAN BACA -->
+    <div class="r-popup-backdrop hidden" id="rSettingsBackdrop" onclick="hideRSettings()"></div>
+    <div class="r-settings-drawer hidden" id="rSettingsDrawer">
+      <div class="r-popup-head">
+        <strong>&#9881; Tampilan Baca</strong>
+        <button type="button" class="r-popup-hide-btn" onclick="hideRSettings()">&#10005; Tutup</button>
+      </div>
+      <div class="r-popup-scroll">
+        <span class="r-set-lbl">1. Gaya Baca</span>
+        <div class="mode-cards-grid" id="rModeCardsGrid">
+          <button type="button" class="mode-card-btn" data-rmode="flip" onclick="setRPref('readMode','flip')">
+            <strong>&#128214; Balik Buku 3D</strong><span>Efek balik halaman kertas</span>
+          </button>
+          <button type="button" class="mode-card-btn" data-rmode="slide" onclick="setRPref('readMode','slide')">
+            <strong>&#127183; Geser Kartu</strong><span>Geser kanan-kiri halus</span>
+          </button>
+          <button type="button" class="mode-card-btn" data-rmode="scroll" onclick="setRPref('readMode','scroll')">
+            <strong>&#128220; Gulir Web</strong><span>Gulir vertikal klasik</span>
+          </button>
+          <button type="button" class="mode-card-btn" data-rmode="chat" onclick="setRPref('readMode','chat')">
+            <strong>&#128172; Novel Chat</strong><span>Dialog jadi balon obrolan</span>
+          </button>
+        </div>
+
+        <div class="r-set-grid">
+          <div>
+            <span class="r-set-lbl">2. Warna Kertas</span>
+            <div class="theme-swatches" id="rThemeSwatches">
+              <button type="button" class="theme-swatch-btn" data-theme="sepia" style="background:#f4ecd8; color:#2c2117;" onclick="setRPref('theme','sepia')">Sepia</button>
+              <button type="button" class="theme-swatch-btn" data-theme="light" style="background:#ffffff; color:#1e293b;" onclick="setRPref('theme','light')">Putih</button>
+              <button type="button" class="theme-swatch-btn" data-theme="matcha" style="background:#e5efe3; color:#1c2b1e;" onclick="setRPref('theme','matcha')">Eye-Care</button>
+              <button type="button" class="theme-swatch-btn" data-theme="dark" style="background:#12151e; color:#e5e2d9;" onclick="setRPref('theme','dark')">Malam</button>
+              <button type="button" class="theme-swatch-btn" data-theme="amoled" style="background:#000000; color:#fbbf24;" onclick="setRPref('theme','amoled')">AMOLED</button>
+              <button type="button" class="theme-swatch-btn" data-theme="slate" style="background:#0e1a2b; color:#7dd3fc;" onclick="setRPref('theme','slate')">Senja</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="r-set-lbl">3. Jenis Huruf</span>
+            <div class="r-pill-row" id="rFontPills">
+              <button type="button" class="r-btn" data-font="serif" style="font-family:Georgia,serif;" onclick="setRPref('font','serif')">Serif</button>
+              <button type="button" class="r-btn" data-font="sans" style="font-family:sans-serif;" onclick="setRPref('font','sans')">Sans</button>
+              <button type="button" class="r-btn" data-font="book" style="font-family:'Palatino Linotype',serif;" onclick="setRPref('font','book')">Buku</button>
+              <button type="button" class="r-btn" data-font="mono" style="font-family:monospace;" onclick="setRPref('font','mono')">Mono</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="r-set-lbl">Ukuran &amp; Spasi Baris</span>
+            <div class="r-pill-row">
+              <button type="button" class="r-btn" onclick="adjustRFont(-1)">A-</button>
+              <span id="rFontSizeLbl" style="font-size:0.78rem; font-weight:800; min-width:42px; text-align:center;">18px</span>
+              <button type="button" class="r-btn" onclick="adjustRFont(1)">A+</button>
+              <span style="opacity:0.35;">|</span>
+              <button type="button" class="r-btn" data-lh="1.55" onclick="setRPref('lineHeight',1.55)">Rapat</button>
+              <button type="button" class="r-btn" data-lh="1.85" onclick="setRPref('lineHeight',1.85)">Nyaman</button>
+              <button type="button" class="r-btn" data-lh="2.2" onclick="setRPref('lineHeight',2.2)">Lega</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="r-set-lbl">Tata Letak</span>
+            <div class="r-pill-row">
+              <button type="button" class="r-btn" data-cols="1" onclick="setRPref('columns',1)">1 Hal</button>
+              <button type="button" class="r-btn" data-cols="2" onclick="setRPref('columns',2)">2 Hal Buku</button>
+              <button type="button" class="r-btn" data-para="web" onclick="setRPref('paraStyle','web')">Spasi Web</button>
+              <button type="button" class="r-btn" data-para="book" onclick="setRPref('paraStyle','book')">Cetak</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="r-set-lbl">Gaya Dialog</span>
+            <div class="r-pill-row" id="readerDlgQuickRow">
+              <button type="button" class="r-btn active" id="btnReaderAutoChar" onclick="toggleDlgBoolPref('dlgAutoCharColor')">&#127912; Warna: ON</button>
+              <button type="button" class="r-btn active" id="btnReaderCharLabel" onclick="toggleDlgBoolPref('dlgShowSpeakerTag')">&#127991; Nama: ON</button>
+              <button type="button" class="r-btn" data-rdstyle="bar" onclick="setDlgPref('dlgStyle','bar')">Garis</button>
+              <button type="button" class="r-btn" data-rdstyle="bubble" onclick="setDlgPref('dlgStyle','bubble')">Balon</button>
+              <button type="button" class="r-btn" data-rdstyle="card" onclick="setDlgPref('dlgStyle','card')">Kartu</button>
+              <button type="button" class="r-btn" data-rdstyle="none" onclick="setDlgPref('dlgStyle','none')">Polos</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE A: SCROLLABLE (scroll, chat) -->
+    <div class="reader-scroll-box hidden" id="readerScrollBox" onscroll="onReaderScroll()">
+      <article class="reader-article dlg-scope" id="readerArticle"></article>
+    </div>
+
+    <!-- STAGE B: PAGINATED (flip, slide) -->
+    <div class="book-stage-wrap" id="bookStageWrap">
+      <div class="book-shell" id="bookShell">
+        <div class="book-paper" id="bookPaper">
+          <div class="book-page-pane" id="bookPaneLeft">
+            <div class="book-page-inner dlg-scope" id="bookInnerLeft"></div>
+            <div class="book-page-footer"><span id="bookFootPageL"></span></div>
+          </div>
+          <div class="book-page-pane hidden" id="bookPaneRight">
+            <div class="book-page-inner dlg-scope" id="bookInnerRight"></div>
+            <div class="book-page-footer"><span id="bookFootPageR"></span></div>
+          </div>
+        </div>
+        <div id="flipLeafHost"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM BAR -->
+    <div class="r-bottom-bar">
+      <button type="button" class="r-btn" id="btnRPrev" onclick="handleBottomPrev()">&#8592; Sebelumnya</button>
+      <div style="display:flex; align-items:center; gap:7px;">
+        <span id="rBottomCounter" style="font-size:0.75rem; font-weight:800; color:var(--r-muted);">Hal 1 / 1</span>
+        <button type="button" class="r-btn" id="btnQuotePickMode" onclick="toggleQuotePickMode()" title="Simpan paragraf jadi Kutipan Favorit">&#128278;</button>
+      </div>
+      <button type="button" class="r-btn" id="btnRNext" onclick="handleBottomNext()">Berikutnya &#8594;</button>
+    </div>
+
+    <button type="button" class="r-zen-fab" onclick="toggleRZen()" title="Keluar Layar Penuh">&#10005;</button>
+    <button type="button" class="r-corner-fab" onclick="toggleRSettings()" title="Tampilan">&#9881;</button>
+  </div>
+
+  <div class="page-measurer" id="pageMeasurer"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================
+    // NOVEL READER v1.0 — CORE STATE & STORAGE
+    // =========================================================
+    const DATA_KEY = 'novel_reader_v1_chapters';
+    const PREF_KEY = 'novel_reader_v1_prefs';
+    const CHAR_COLORS_KEY = 'novel_reader_v1_char_colors';
+    const QUOTES_KEY = 'novel_reader_v1_quotes';
+
+    let chapterList = []; // { id, novel, bab, title, content, scrollRatio, createdAt }
+    let favoriteQuotes = []; // { id, epId, novel, bab, title, text, createdAt }
+    let characterColors = {}; // lowercase -> { displayName, colorIdx }
+    let editingId = null;
+    let readingId = null;
+    let activeChapModalId = null;
+    let draftUndoBackup = null;
+    let previewDarkPaper = false;
+    let isQuotePickMode = false;
+    let isLandscapeActive = false;
+    let landscapeModeType = 'none';
+
+    let prefs = {
+      appTheme: 'paper',    // 'paper' | 'night'
+      readMode: 'flip',     // 'flip' | 'slide' | 'scroll' | 'chat'
+      theme: 'sepia',       // 'sepia' | 'light' | 'matcha' | 'dark' | 'amoled' | 'slate'
+      font: 'serif',        // 'serif' | 'sans' | 'book' | 'mono'
+      fontSizePx: 18,
+      lineHeight: 1.85,
+      paraStyle: 'book',    // 'book' | 'web'
+      columns: 1,
+      dlgStyle: 'bar',      // 'bar' | 'bubble' | 'card' | 'none'
+      dlgAutoCharColor: true,
+      dlgShowSpeakerTag: true,
+      dlgAutoSplitRead: true
+    };
+
+    const FONT_FAMILIES = {
+      serif: 'Georgia, "Times New Roman", serif',
+      sans: '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+      book: '"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace'
+    };
+
+    const CHAR_SWATCH_HEX = [
+      '#0284c7', '#e11d48', '#059669', '#d97706', '#7c3aed',
+      '#0d9488', '#ea580c', '#4338ca', '#c026d3', '#65a30d'
+    ];
+
+    let bookPages = [];
+    let currentPageIdx = 0;
+    let isFlipping = false;
+    let repaginateTimer = null;
+    let autoScrollTimer = null;
+    let ttsPlaying = false;
+    let ttsNodes = [];
+    let ttsIdx = 0;
+    let deferredInstallPrompt = null;
+
+    // =========================================================
+    // HELPERS
+    // =========================================================
+    function escapeHtml(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function countWords(t) {
+      const s = String(t || '').trim();
+      return s ? s.split(/\s+/).filter(Boolean).length : 0;
+    }
+
+    function extractTrailingNumber(str) {
+      const m = String(str || '').match(/(\d+(?:\.\d+)?)(?!.*\d)/);
+      return m ? parseFloat(m[1]) : -1;
+    }
+
+    function showToast(msg, isError = false) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (isError ? ' error' : '');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.className = 'toast'; }, 2500);
+    }
+
+    function saveStorage() {
+      try { localStorage.setItem(DATA_KEY, JSON.stringify(chapterList)); } catch (e) {}
+    }
+
+    function savePrefs() {
+      try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
+    }
+
+    function saveCharColors() {
+      try { localStorage.setItem(CHAR_COLORS_KEY, JSON.stringify(characterColors)); } catch (e) {}
+    }
+
+    function saveQuotes() {
+      try { localStorage.setItem(QUOTES_KEY, JSON.stringify(favoriteQuotes)); } catch (e) {}
+    }
+
+    function loadAllData() {
+      try {
+        const raw = localStorage.getItem(DATA_KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr)) chapterList = arr;
+        }
+      } catch (e) {}
+      try {
+        const rawP = localStorage.getItem(PREF_KEY);
+        if (rawP) Object.assign(prefs, JSON.parse(rawP));
+      } catch (e) {}
+      try {
+        const rawC = localStorage.getItem(CHAR_COLORS_KEY);
+        if (rawC) characterColors = JSON.parse(rawC) || {};
+      } catch (e) {}
+      try {
+        const rawQ = localStorage.getItem(QUOTES_KEY);
+        if (rawQ) favoriteQuotes = JSON.parse(rawQ) || [];
+      } catch (e) {}
+    }
+
+    // =========================================================
+    // APP THEME & NAVIGATION
+    // =========================================================
+    function setAppTheme(theme) {
+      prefs.appTheme = theme === 'night' ? 'night' : 'paper';
+      document.body.classList.toggle('app-theme-night', prefs.appTheme === 'night');
+      document.querySelectorAll('.app-theme-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.apptheme === prefs.appTheme);
+      });
+      const meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', prefs.appTheme === 'night' ? '#0b111e' : '#f3f5f8');
+      savePrefs();
+    }
+
+    function switchMenu(tab) {
+      ['paste', 'dialog', 'library'].forEach(k => {
+        document.getElementById('nav-' + k).classList.toggle('active', k === tab);
+        document.getElementById('panel-' + k).classList.toggle('active', k === tab);
+      });
+      if (tab === 'dialog') {
+        syncDialogUI();
+        renderEditorCharRoster();
+        renderDialogPreview();
+      } else if (tab === 'library') {
+        renderLibraryList();
+        renderFavoriteQuotes();
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================
+    // TAB 1: TEMPEL NASKAH & EDITOR
+    // =========================================================
+    function updateDraftWords() {
+      const wc = countWords(document.getElementById('draftTextarea').value);
+      document.getElementById('draftWordPill').textContent = `${wc.toLocaleString('id-ID')} kata`;
+    }
+
+    async function pasteToDraft(append = false) {
+      const ta = document.getElementById('draftTextarea');
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (!txt) { showToast('Clipboard kosong', true); return; }
+        draftUndoBackup = ta.value;
+        document.getElementById('btnUndoDraftFmt').classList.remove('hidden');
+        ta.value = append && ta.value.trim() ? (ta.value.trimEnd() + '\n\n' + txt.trim()) : txt;
+        updateDraftWords();
+        showToast(append ? 'Teks disambungkan!' : 'Naskah berhasil ditempel!');
+      } catch (e) {
+        ta.focus();
+        showToast('Tekan lama di kotak teks lalu pilih Tempel (Paste)', true);
+      }
+    }
+
+    function tidyDraft() {
+      const ta = document.getElementById('draftTextarea');
+      if (!ta.value.trim()) return;
+      draftUndoBackup = ta.value;
+      document.getElementById('btnUndoDraftFmt').classList.remove('hidden');
+      const cleaned = ta.value
+        .replace(/\r\n/g, '\n')
+        .replace(/[ \t]+\n/g, '\n')
+        .replace(/\n{3,}/g, '\n\n')
+        .replace(/[ \t]{2,}/g, ' ')
+        .trim();
+      ta.value = cleaned;
+      updateDraftWords();
+      showToast('Spasi & baris kosong dirapikan');
+    }
+
+    function splitParagraphDialogues(text) {
+      const lines = String(text || '').replace(/\r\n/g, '\n').split(/\n+/);
+      const out = [];
+      for (const raw of lines) {
+        const s = raw.trim();
+        if (!s) continue;
+        // Split consecutive quoted speeches separated by space inside one long line
+        const parts = s.replace(/([”"])\s+([“"])/g, '$1\n$2').split('\n');
+        parts.forEach(p => { if (p.trim()) out.push(p.trim()); });
+      }
+      return out;
+    }
+
+    function splitEditorDialogues() {
+      const ta = document.getElementById('draftTextarea');
+      if (!ta.value.trim()) return;
+      draftUndoBackup = ta.value;
+      document.getElementById('btnUndoDraftFmt').classList.remove('hidden');
+      ta.value = splitParagraphDialogues(ta.value).join('\n\n');
+      updateDraftWords();
+      showToast('Dialog dipisahkan ke paragraf tersendiri');
+    }
+
+    function undoDraftFormat() {
+      if (draftUndoBackup === null) return;
+      document.getElementById('draftTextarea').value = draftUndoBackup;
+      draftUndoBackup = null;
+      document.getElementById('btnUndoDraftFmt').classList.add('hidden');
+      updateDraftWords();
+      showToast('Perubahan dibatalkan');
+    }
+
+    function clearDraft() {
+      const ta = document.getElementById('draftTextarea');
+      if (!ta.value.trim()) return;
+      draftUndoBackup = ta.value;
+      document.getElementById('btnUndoDraftFmt').classList.remove('hidden');
+      ta.value = '';
+      updateDraftWords();
+      showToast('Kotak naskah dikosongkan');
+    }
+
+    function importFileToDraft(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('draftTextarea').value = String(reader.result || '');
+        const base = f.name.replace(/\.[^.]+$/, '');
+        if (!document.getElementById('inputJudul').value.trim()) {
+          document.getElementById('inputJudul').value = base;
+        }
+        updateDraftWords();
+        showToast(`File "${f.name}" dimuat`);
+      };
+      reader.readAsText(f);
+      input.value = '';
+    }
+
+    function loadSampleStory() {
+      document.getElementById('inputNovel').value = 'Senja di Kota Pelabuhan';
+      document.getElementById('inputBab').value = 'Bab 1';
+      document.getElementById('inputJudul').value = 'Kereta Terakhir Menuju Utara';
+      document.getElementById('draftTextarea').value = [
+        'Angin laut berembus pelan melewati peron tua Stasiun Pelabuhan. Lampu-lampu kuning mulai menyala satu per satu saat langit berubah jingga.',
+        '“Kau yakin tidak ingin menunggu sampai besok pagi, Raka?” tanya Elena sambil merapatkan mantel cokelatnya.',
+        '“Jika aku menunggu besok, surat ini tidak akan pernah sampai tepat waktu,” jawab Raka dengan suara tenang, matanya menatap rel yang memanjang ke utara.',
+        'Elena menghela napas kecil, lalu menyerahkan sebuah kompas kuningan yang sudah sedikit kusam di bagian tepinya.',
+        '“Bawa ini. Setidaknya kalau kabut turun di lembah, kau tidak akan kehilangan arah,” ucap Elena pelan.',
+        'Raka tersenyum tipis dan menyimpan kompas itu di saku dadanya. Peluit kereta berbunyi panjang dari kejauhan, menandai perjalanan baru yang tak lagi bisa ditunda.'
+      ].join('\n\n');
+      updateDraftWords();
+      showToast('Contoh naskah dimuat — klik Simpan untuk mencobanya!');
+    }
+
+    function suggestNextNovelBab() {
+      if (!chapterList.length) return;
+      const latest = getLatestChapter();
+      if (!latest) return;
+      document.getElementById('inputNovel').value = latest.novel || 'Novel Saya';
+      const n = extractTrailingNumber(latest.bab);
+      document.getElementById('inputBab').value = n >= 0 ? `Bab ${Math.floor(n) + 1}` : `Bab ${chapterList.length + 1}`;
+    }
+
+    function refreshNovelDatalist() {
+      const dl = document.getElementById('novelTitlesDatalist');
+      if (!dl) return;
+      const titles = Array.from(new Set(chapterList.map(c => (c.novel || 'Novel Saya').trim()).filter(Boolean)));
+      dl.innerHTML = titles.map(t => `<option value="${escapeHtml(t)}"></option>`).join('');
+    }
+
+    function saveDraftToList() {
+      const content = (document.getElementById('draftTextarea').value || '').trim();
+      const novel = (document.getElementById('inputNovel').value || '').trim() || 'Novel Saya';
+      const bab = (document.getElementById('inputBab').value || '').trim() || `Bab ${chapterList.length + 1}`;
+      const title = (document.getElementById('inputJudul').value || '').trim() || `${novel} - ${bab}`;
+
+      if (!content) {
+        showToast('Tempel atau tulis ceritanya dulu sebelum disimpan!', true);
+        document.getElementById('draftTextarea').focus();
+        return;
+      }
+
+      if (editingId) {
+        const item = chapterList.find(x => x.id === editingId);
+        if (item) {
+          item.novel = novel;
+          item.bab = bab;
+          item.title = title;
+          item.content = content;
+        }
+        cancelEditMode();
+        saveStorage();
+        renderLibraryList();
+        showToast(`"${novel} · ${bab}" diperbarui!`);
+      } else {
+        const newItem = {
+          id: 'ch_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+          novel, bab, title, content,
+          scrollRatio: 0,
+          createdAt: Date.now()
+        };
+        chapterList.push(newItem);
+        saveStorage();
+        document.getElementById('draftTextarea').value = '';
+        document.getElementById('inputJudul').value = '';
+        updateDraftWords();
+        suggestNextNovelBab();
+        renderLibraryList();
+        showToast(`Tersimpan: ${novel} · ${bab} — Siap langsung baca di bawah!`);
+      }
+
+      // Stay on Tempel tab and smoothly scroll to Langsung Baca card
+      const latestCard = document.getElementById('pasteLatestCard');
+      if (latestCard && !latestCard.classList.contains('hidden')) {
+        setTimeout(() => latestCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
+      }
+    }
+
+    function editChapterItem(id) {
+      const item = chapterList.find(x => x.id === id);
+      if (!item) return;
+      editingId = id;
+      document.getElementById('draftTextarea').value = item.content || '';
+      document.getElementById('inputNovel').value = item.novel || 'Novel Saya';
+      document.getElementById('inputBab').value = item.bab || '';
+      document.getElementById('inputJudul').value = item.title || '';
+      updateDraftWords();
+
+      document.getElementById('saveEpisodeBox').classList.add('edit-mode');
+      document.getElementById('saveBoxHeading').textContent = `✏️ Sedang Mengedit: ${item.novel} · ${item.bab}`;
+      document.getElementById('btnSaveEpisode').classList.add('accent-mode');
+      document.getElementById('btnSaveEpisode').innerHTML = '<span>&#10003; Simpan Perubahan</span>';
+      document.getElementById('btnCancelEdit').classList.remove('hidden');
+      switchMenu('paste');
+    }
+
+    function cancelEditMode() {
+      editingId = null;
+      document.getElementById('saveEpisodeBox').classList.remove('edit-mode');
+      document.getElementById('saveBoxHeading').innerHTML = '&#10133; Simpan ke Daftar Baca';
+      document.getElementById('btnSaveEpisode').classList.remove('accent-mode');
+      document.getElementById('btnSaveEpisode').innerHTML = '<span>&#10003; Simpan ke Daftar Baca</span>';
+      document.getElementById('btnCancelEdit').classList.add('hidden');
+    }
+
+    function deleteChapterItem(id) {
+      const item = chapterList.find(x => x.id === id);
+      if (!item) return;
+      if (!confirm(`Hapus "${item.novel} · ${item.bab}"?`)) return;
+      chapterList = chapterList.filter(x => x.id !== id);
+      saveStorage();
+      renderLibraryList();
+      showToast('Bab dihapus');
+    }
+
+    function clearAllChapters() {
+      if (!chapterList.length) return;
+      if (!confirm(`Hapus semua ${chapterList.length} bab tersimpan?`)) return;
+      chapterList = [];
+      saveStorage();
+      renderLibraryList();
+      showToast('Semua daftar baca dihapus');
+    }
+
+    // =========================================================
+    // TAB 2: DIALOGUE PARSER & CHARACTER COLORS (100% OFFLINE)
+    // =========================================================
+    const DIALOGUE_START_RX = /^[“"«「『—–-]/;
+    const SPEAKER_VERB_RX = /(?:kata|ujar|tanya|jawab|ucap|bisik|seru|teriak|gumam|sahut|balas|panggil|tukas|sela|tambah|lanjut|cetus|gerutu|tawa|keluh|pinta|desis|bentak)\s+([A-Z][a-zA-ZÀ-ÿ'-]{1,20})/;
+    const SPEAKER_PRE_RX = /^([A-Z][a-zA-ZÀ-ÿ'-]{1,20})\s+(?:berkata|bertanya|menjawab|berujar|berbisik|berseru|berteriak|bergumam|menyaut|membalas|menukas|menambahkan|menggerutu|mengeluh|tersenyum|mengangguk|menatap)\b/;
+    const NON_NAME_WORDS = new Set(['Aku','Saya','Kau','Kamu','Dia','Ia','Mereka','Kami','Kita','Ini','Itu','Lalu','Kemudian','Namun','Tapi','Tetapi','Saat','Ketika','Jika','Kalau','Karena','Sebab','Sambil','Dengan','Tanpa','Untuk','Dari','Pada','Dalam','Semua','Suara','Angin','Langit','Mata','Tangan','Wajah','Orang','Seseorang','Bab','Episode']);
+
+    function isDialogueParagraph(p) {
+      const s = String(p || '').trim();
+      return DIALOGUE_START_RX.test(s) || /[“"][^”"]{2,}[”"]/.test(s);
+    }
+
+    function getCharacterColorIdx(name) {
+      const clean = String(name || '').trim();
+      if (!clean) return 0;
+      const key = clean.toLowerCase();
+      if (characterColors[key] && typeof characterColors[key].colorIdx === 'number') {
+        return characterColors[key].colorIdx;
+      }
+      const used = Object.keys(characterColors).length;
+      const idx = used % 10;
+      characterColors[key] = { displayName: clean, colorIdx: idx };
+      saveCharColors();
+      return idx;
+    }
+
+    function extractSpeakerFromPara(p) {
+      const outside = String(p || '').replace(/[“"][^”"]*[”"]/g, ' ');
+      const m1 = outside.match(SPEAKER_VERB_RX);
+      if (m1 && !NON_NAME_WORDS.has(m1[1])) return m1[1];
+      const m2 = outside.match(SPEAKER_PRE_RX);
+      if (m2 && !NON_NAME_WORDS.has(m2[1])) return m2[1];
+      // Colon script style: "Raka: Halo..."
+      const m3 = String(p || '').match(/^([A-Z][a-zA-ZÀ-ÿ'-]{1,18})\s*:\s*[“"]/);
+      if (m3 && !NON_NAME_WORDS.has(m3[1])) return m3[1];
+      return '';
+    }
+
+    function detectSpeakersForParagraphs(paras) {
+      const out = new Array(paras.length).fill('');
+      let lastSpeaker = '';
+      let prevSpeaker = '';
+      for (let i = 0; i < paras.length; i++) {
+        const p = paras[i];
+        if (!isDialogueParagraph(p)) continue;
+        let sp = extractSpeakerFromPara(p);
+        if (!sp && lastSpeaker && prevSpeaker && lastSpeaker !== prevSpeaker) {
+          // Alternating back-and-forth turn
+          sp = prevSpeaker;
+        }
+        if (sp) {
+          if (sp !== lastSpeaker) {
+            prevSpeaker = lastSpeaker;
+            lastSpeaker = sp;
+          }
+          getCharacterColorIdx(sp);
+          out[i] = sp;
+        }
+      }
+      return out;
+    }
+
+    function getPreparedParagraphs(rawContent) {
+      const text = String(rawContent || '').replace(/\r\n/g, '\n');
+      if (prefs.dlgAutoSplitRead) return splitParagraphDialogues(text);
+      return text.split(/\n+/).map(x => x.trim()).filter(Boolean);
+    }
+
+    function formatDialogueInnerHtml(rawText, speaker) {
+      let html = escapeHtml(rawText).replace(/([“"][^”"]+[”"])/g, '<span class="dlg-quote-span">$1</span>');
+      if (speaker && prefs.dlgShowSpeakerTag) {
+        html = `<span class="dlg-auto-badge">${escapeHtml(speaker)}</span>` + html;
+      }
+      return html;
+    }
+
+    function applyDlgScopeClasses(el) {
+      if (!el) return;
+      el.classList.remove('dlg-style-bar', 'dlg-style-bubble', 'dlg-style-card', 'dlg-style-none');
+      el.classList.add('dlg-style-' + (prefs.dlgStyle || 'bar'));
+    }
+
+    function setDlgPref(key, val) {
+      prefs[key] = val;
+      savePrefs();
+      syncDialogUI();
+      renderDialogPreview();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+    }
+
+    function toggleDlgBoolPref(key) {
+      prefs[key] = !prefs[key];
+      savePrefs();
+      syncDialogUI();
+      renderDialogPreview();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+    }
+
+    function syncDialogUI() {
+      const styleNames = { bar: 'Garis Aksen', bubble: 'Balon', card: 'Kartu Kutip', none: 'Standar' };
+      const pill = document.getElementById('dlgActiveStylePill');
+      if (pill) pill.textContent = styleNames[prefs.dlgStyle] || 'Garis Aksen';
+
+      const bAuto = document.getElementById('btnEditorAutoChar');
+      if (bAuto) { bAuto.classList.toggle('active', prefs.dlgAutoCharColor); bAuto.innerHTML = `&#127912; Warna Karakter: ${prefs.dlgAutoCharColor ? 'ON' : 'OFF'}`; }
+      const bTag = document.getElementById('btnEditorCharLabel');
+      if (bTag) { bTag.classList.toggle('active', prefs.dlgShowSpeakerTag); bTag.innerHTML = `&#127991; Label Nama: ${prefs.dlgShowSpeakerTag ? 'ON' : 'OFF'}`; }
+      const bSplit = document.getElementById('btnEditorAutoSplit');
+      if (bSplit) { bSplit.classList.toggle('active', prefs.dlgAutoSplitRead); bSplit.innerHTML = `&#9986; Pisah Dialog Otomatis: ${prefs.dlgAutoSplitRead ? 'ON' : 'OFF'}`; }
+
+      document.querySelectorAll('#editorDlgStyleRow [data-dstyle]').forEach(b => b.classList.toggle('active', b.dataset.dstyle === prefs.dlgStyle));
+      document.querySelectorAll('#readerDlgQuickRow [data-rdstyle]').forEach(b => b.classList.toggle('active', b.dataset.rdstyle === prefs.dlgStyle));
+
+      const rAuto = document.getElementById('btnReaderAutoChar');
+      if (rAuto) { rAuto.classList.toggle('active', prefs.dlgAutoCharColor); rAuto.innerHTML = `&#127912; Warna: ${prefs.dlgAutoCharColor ? 'ON' : 'OFF'}`; }
+      const rTag = document.getElementById('btnReaderCharLabel');
+      if (rTag) { rTag.classList.toggle('active', prefs.dlgShowSpeakerTag); rTag.innerHTML = `&#127991; Nama: ${prefs.dlgShowSpeakerTag ? 'ON' : 'OFF'}`; }
+    }
+
+    function renderEditorCharRoster() {
+      const wrap = document.getElementById('editorCharRoster');
+      if (!wrap) return;
+      const entries = Object.entries(characterColors).sort((a, b) => (a[1].displayName || a[0]).localeCompare(b[1].displayName || b[0], 'id'));
+      if (!entries.length) {
+        wrap.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted);">Belum ada karakter tersimpan. Karakter akan terdeteksi otomatis saat kamu membaca bab.</span>';
+        return;
+      }
+      wrap.innerHTML = entries.map(([k, obj]) => {
+        const col = CHAR_SWATCH_HEX[(obj.colorIdx || 0) % 10];
+        return `<span class="char-chip-btn" style="--chip-col:${col};" onclick="cycleCharacterColor('${escapeHtml(k)}')" title="Ketuk untuk ganti warna">` +
+          `<span class="char-chip-swatch"></span><span>${escapeHtml(obj.displayName || k)}</span>` +
+          `<span class="char-chip-del" onclick="event.stopPropagation();removeCharacterColor('${escapeHtml(k)}')">&times;</span></span>`;
+      }).join('');
+    }
+
+    function cycleCharacterColor(key) {
+      if (!characterColors[key]) return;
+      characterColors[key].colorIdx = ((characterColors[key].colorIdx || 0) + 1) % 10;
+      saveCharColors();
+      renderEditorCharRoster();
+      renderDialogPreview();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) renderActiveReadingStage(true);
+    }
+
+    function removeCharacterColor(key) {
+      delete characterColors[key];
+      saveCharColors();
+      renderEditorCharRoster();
+      renderDialogPreview();
+    }
+
+    function addCustomCharacterName() {
+      const inp = document.getElementById('customCharNameInput');
+      const raw = (inp.value || '').trim();
+      if (!raw) return;
+      raw.split(',').map(x => x.trim()).filter(Boolean).forEach(nm => getCharacterColorIdx(nm));
+      inp.value = '';
+      renderEditorCharRoster();
+      renderDialogPreview();
+      showToast('Karakter ditambahkan');
+    }
+
+    function resetCharacterColors() {
+      if (!confirm('Reset semua daftar warna karakter?')) return;
+      characterColors = {};
+      saveCharColors();
+      renderEditorCharRoster();
+      renderDialogPreview();
+      showToast('Warna karakter direset');
+    }
+
+    function toggleDlgPreviewTheme() {
+      previewDarkPaper = !previewDarkPaper;
+      const btn = document.getElementById('btnTogglePreviewPaper');
+      if (btn) btn.innerHTML = previewDarkPaper ? '&#9728; Kertas Terang' : '&#127769; Kertas Gelap';
+      renderDialogPreview();
+    }
+
+    function renderDialogPreview() {
+      const box = document.getElementById('dlgLivePreview');
+      if (!box) return;
+      box.classList.toggle('preview-dark', previewDarkPaper);
+      applyDlgScopeClasses(box);
+      const sample = [
+        'Hujan rintik turun membasahi jendela kafe kecil di sudut jalan.',
+        '“Kau akhirnya datang juga, Raka,” ujar Elena sambil tersenyum tipis.',
+        '“Maaf membuatmu menunggu lama. Jalanan di pelabuhan sangat padat,” jawab Raka.'
+      ];
+      const spks = detectSpeakersForParagraphs(sample);
+      let alt = 0;
+      box.innerHTML = sample.map((p, i) => {
+        if (!isDialogueParagraph(p)) return `<p>${escapeHtml(p)}</p>`;
+        const sp = spks[i];
+        const cls = ['dlg-para'];
+        if (alt % 2 === 1) cls.push('dlg-alt');
+        alt++;
+        if (sp && prefs.dlgAutoCharColor) cls.push('char-c' + getCharacterColorIdx(sp));
+        return `<p class="${cls.join(' ')}">${formatDialogueInnerHtml(p, sp)}</p>`;
+      }).join('');
+    }
+
+    // =========================================================
+    // TAB 3: LIST NOVEL, LANGSUNG BACA & POP-UP MENU BACA
+    // =========================================================
+    function getLatestChapter() {
+      if (!chapterList.length) return null;
+      let latest = chapterList[chapterList.length - 1];
+      let best = latest.createdAt || 0;
+      for (const ch of chapterList) {
+        if ((ch.createdAt || 0) >= best) { best = ch.createdAt || 0; latest = ch; }
+      }
+      return latest;
+    }
+
+    function buildFullChapterCardHtml(item, fromModal = false) {
+      const wc = countWords(item.content);
+      const readMin = wc ? Math.max(1, Math.round(wc / 220)) : 0;
+      const pct = Math.round((item.scrollRatio || 0) * 100);
+      const closePre = fromModal ? 'closeChapterActionModal();' : '';
+      return `
+        <div class="chap-item-card" style="${fromModal ? 'margin:0;' : ''}">
+          <div class="chap-click-area" onclick="${closePre}openReader('${item.id}', false)">
+            <div class="chap-badges-row">
+              <span class="pill warn">${escapeHtml(item.novel || 'Novel Saya')}</span>
+              <span class="pill info">${escapeHtml(item.bab)}</span>
+              ${pct > 0 ? `<span class="pill ok">${pct}% dibaca</span>` : ''}
+            </div>
+            <div class="chap-item-title">${escapeHtml(item.title)}</div>
+            <div class="chap-item-sub">${wc.toLocaleString('id-ID')} kata &bull; Estimasi baca ${readMin} menit</div>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-mini primary" onclick="${closePre}openReader('${item.id}', true)">&#128214; Baca</button>
+            <button type="button" class="btn-mini primary-solid" onclick="${closePre}openReader('${item.id}', false)">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
+            <button type="button" class="btn-mini info" onclick="${closePre}editChapterItem('${item.id}')">Edit</button>
+            <button type="button" class="btn-mini danger" onclick="${closePre}deleteChapterItem('${item.id}')">&times;</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPasteLatestCard() {
+      const card = document.getElementById('pasteLatestCard');
+      const wrap = document.getElementById('pasteLatestContainer');
+      const latest = getLatestChapter();
+      if (!latest) {
+        card.classList.add('hidden');
+        wrap.innerHTML = '';
+        return;
+      }
+      card.classList.remove('hidden');
+      wrap.innerHTML = buildFullChapterCardHtml(latest, false);
+    }
+
+    function openChapterActionModal(id) {
+      const item = chapterList.find(x => x.id === id);
+      if (!item) return;
+      activeChapModalId = id;
+      document.getElementById('chapActionModalTitle').textContent = item.title || item.bab;
+      document.getElementById('chapActionModalSub').textContent = `${item.novel || 'Novel Saya'} · ${item.bab}`;
+      document.getElementById('chapActionModalBody').innerHTML = buildFullChapterCardHtml(item, true);
+      document.getElementById('chapActionModalBackdrop').classList.remove('hidden');
+    }
+
+    function closeChapterActionModal() {
+      document.getElementById('chapActionModalBackdrop').classList.add('hidden');
+      activeChapModalId = null;
+    }
+
+    function updateHeaderCounts() {
+      document.getElementById('navEpCount').textContent = chapterList.length;
+      const totalWords = chapterList.reduce((acc, c) => acc + countWords(c.content), 0);
+      document.getElementById('libraryStatsPill').textContent = `${chapterList.length} bab · ${totalWords.toLocaleString('id-ID')} kata`;
+      document.getElementById('btnClearLibrary').classList.toggle('hidden', chapterList.length === 0);
+      refreshNovelDatalist();
+    }
+
+    function renderLibraryList() {
+      updateHeaderCounts();
+      renderPasteLatestCard();
+      if (activeChapModalId) {
+        const cur = chapterList.find(x => x.id === activeChapModalId);
+        if (!cur) closeChapterActionModal();
+        else document.getElementById('chapActionModalBody').innerHTML = buildFullChapterCardHtml(cur, true);
+      }
+
+      const container = document.getElementById('libraryListContainer');
+      const q = (document.getElementById('librarySearchInput').value || '').trim().toLowerCase();
+      const filtered = chapterList.filter(item => {
+        if (!q) return true;
+        return `${item.novel} ${item.bab} ${item.title}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-library">${chapterList.length === 0
+          ? 'Belum ada novel tersimpan.<br>Buka tab <strong>Tempel</strong> untuk menambahkan bab pertamamu.'
+          : `Tidak ditemukan hasil untuk "<strong>${escapeHtml(q)}</strong>".`}</div>`;
+        return;
+      }
+
+      const groups = [];
+      const map = new Map();
+      filtered.forEach((item, idx) => {
+        const key = (item.novel || 'Novel Saya').trim();
+        if (!map.has(key)) {
+          const g = { novel: key, items: [], maxTime: 0 };
+          map.set(key, g);
+          groups.push(g);
+        }
+        const g = map.get(key);
+        g.items.push({ item, idx });
+        g.maxTime = Math.max(g.maxTime, item.createdAt || 0);
+      });
+
+      groups.sort((a, b) => b.maxTime - a.maxTime);
+      groups.forEach(g => {
+        g.items.sort((a, b) => {
+          const na = extractTrailingNumber(a.item.bab);
+          const nb = extractTrailingNumber(b.item.bab);
+          if (na !== nb && na >= 0 && nb >= 0) return nb - na;
+          return (b.item.createdAt || 0) - (a.item.createdAt || 0);
+        });
+        g.items = g.items.map(x => x.item);
+      });
+
+      container.innerHTML = '';
+      groups.forEach(g => {
+        const block = document.createElement('div');
+        block.className = 'ep-group-block';
+        const rowsHtml = g.items.map(item => {
+          const pct = Math.round((item.scrollRatio || 0) * 100);
+          return `
+            <div class="chap-simple-row" onclick="openChapterActionModal('${item.id}')">
+              <div class="chap-simple-left">
+                <span class="pill info">${escapeHtml(item.bab)}</span>
+                <span class="chap-simple-title">${escapeHtml(item.title)}</span>
+              </div>
+              <div class="chap-simple-right">
+                ${pct > 0 ? `<span class="pill ok">${pct}%</span>` : ''}
+                <span class="chap-simple-arrow">&#8250;</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        block.innerHTML = `
+          <div class="ep-group-header">
+            <span>&#128214; ${escapeHtml(g.novel)}</span>
+            <span class="pill">${g.items.length} bab</span>
+          </div>
+          <div class="chap-list-grid">${rowsHtml}</div>
+        `;
+        container.appendChild(block);
+      });
+    }
+
+    // =========================================================
+    // BACKUP / RESTORE & FAVORITE QUOTES
+    // =========================================================
+    function exportNovelBackup() {
+      const payload = {
+        app: 'Novel Reader v1.0',
+        exportedAt: new Date().toISOString(),
+        chapters: chapterList,
+        characterColors,
+        favoriteQuotes,
+        prefs
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Novel-Reader-Backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function importNovelBackup(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || '{}'));
+          if (Array.isArray(data.chapters)) chapterList = data.chapters;
+          else if (Array.isArray(data.episodes)) {
+            chapterList = data.episodes.map(e => ({
+              id: e.id || ('ch_' + Date.now() + Math.random()),
+              novel: e.novel || e.episode || 'Novel Saya',
+              bab: e.bab || 'Bab 1',
+              title: e.title || 'Tanpa Judul',
+              content: e.content || '',
+              scrollRatio: e.scrollRatio || 0,
+              createdAt: e.createdAt || Date.now()
+            }));
+          }
+          if (data.characterColors && typeof data.characterColors === 'object') characterColors = data.characterColors;
+          if (Array.isArray(data.favoriteQuotes)) favoriteQuotes = data.favoriteQuotes;
+          saveStorage(); saveCharColors(); saveQuotes();
+          renderLibraryList(); renderFavoriteQuotes(); renderEditorCharRoster();
+          showToast(`Restore berhasil: ${chapterList.length} bab dimuat!`);
+        } catch (err) {
+          showToast('File backup tidak valid', true);
+        }
+      };
+      reader.readAsText(f);
+      input.value = '';
+    }
+
+    function toggleQuotePickMode() {
+      isQuotePickMode = !isQuotePickMode;
+      document.getElementById('readerOverlay').classList.toggle('quote-pick-mode', isQuotePickMode);
+      document.getElementById('btnQuotePickMode').classList.toggle('active', isQuotePickMode);
+      showToast(isQuotePickMode ? 'Ketuk paragraf mana saja untuk disimpan ke Kutipan Favorit' : 'Mode pilih kutipan dimatikan');
+    }
+
+    function saveParagraphAsQuote(text) {
+      const item = chapterList.find(x => x.id === readingId);
+      const clean = String(text || '').trim();
+      if (!item || !clean) return;
+      favoriteQuotes.unshift({
+        id: 'q_' + Date.now(),
+        epId: item.id,
+        novel: item.novel || 'Novel Saya',
+        bab: item.bab,
+        title: item.title,
+        text: clean,
+        createdAt: Date.now()
+      });
+      saveQuotes();
+      renderFavoriteQuotes();
+      isQuotePickMode = false;
+      document.getElementById('readerOverlay').classList.remove('quote-pick-mode');
+      document.getElementById('btnQuotePickMode').classList.remove('active');
+      showToast('🔖 Kutipan disimpan ke daftar favorit!');
+    }
+
+    function renderFavoriteQuotes() {
+      const wrap = document.getElementById('favoriteQuotesContainer');
+      const pill = document.getElementById('favQuotesCountPill');
+      const btnClr = document.getElementById('btnClearQuotes');
+      if (pill) pill.textContent = `${favoriteQuotes.length} kutipan`;
+      if (btnClr) btnClr.classList.toggle('hidden', favoriteQuotes.length === 0);
+      if (!wrap) return;
+      if (!favoriteQuotes.length) {
+        wrap.innerHTML = '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding:12px;">Belum ada kutipan favorit tersimpan.</div>';
+        return;
+      }
+      wrap.innerHTML = favoriteQuotes.map(q => `
+        <div class="quote-card">
+          <div class="quote-card-text">“${escapeHtml(q.text)}”</div>
+          <div class="quote-card-foot">
+            <span>${escapeHtml(q.novel)} · ${escapeHtml(q.bab)}</span>
+            <button type="button" class="btn-mini danger" style="padding:3px 8px; font-size:0.7rem;" onclick="deleteFavoriteQuote('${q.id}')">Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteFavoriteQuote(id) {
+      favoriteQuotes = favoriteQuotes.filter(x => x.id !== id);
+      saveQuotes();
+      renderFavoriteQuotes();
+    }
+
+    function clearAllFavoriteQuotes() {
+      if (!confirm('Hapus semua kutipan favorit?')) return;
+      favoriteQuotes = [];
+      saveQuotes();
+      renderFavoriteQuotes();
+    }
+
+    // =========================================================
+    // CLEAN FULLSCREEN READER ENGINE
+    // =========================================================
+    function isPaginatedMode() {
+      return prefs.readMode === 'flip' || prefs.readMode === 'slide';
+    }
+
+    function isSpreadActive() {
+      return prefs.columns === 2 && window.innerWidth >= 760;
+    }
+
+    function openReader(id, fromStart = false) {
+      const item = chapterList.find(x => x.id === id);
+      if (!item) return;
+      readingId = id;
+      if (fromStart) { item.scrollRatio = 0; saveStorage(); }
+
+      document.getElementById('rHeaderTitle').textContent = item.title;
+      document.getElementById('rHeaderSub').textContent = `${item.novel || 'Novel Saya'} · ${item.bab}`;
+      document.getElementById('readerOverlay').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+
+      applyReaderPrefsUI();
+      renderActiveReadingStage(false);
+    }
+
+    function closeReader() {
+      stopRAutoScroll();
+      stopRTTS();
+      exitLandscapeIfActive();
+      hideRSettings();
+      isQuotePickMode = false;
+      const ov = document.getElementById('readerOverlay');
+      ov.classList.add('hidden');
+      ov.classList.remove('zen-hide', 'quote-pick-mode');
+      document.body.style.overflow = '';
+      readingId = null;
+      renderLibraryList();
+    }
+
+    function buildChapterBlocks(item) {
+      const paras = getPreparedParagraphs(item.content);
+      const speakers = detectSpeakersForParagraphs(paras);
+      const wc = countWords(item.content);
+      const readMin = wc ? Math.max(1, Math.round(wc / 220)) : 0;
+
+      const blocks = [];
+      blocks.push(
+        `<div class="chap-head-block">` +
+        `<div class="chap-head-kicker">${escapeHtml(item.novel || 'Novel Saya')} &bull; ${escapeHtml(item.bab)}</div>` +
+        `<h2 class="chap-head-title">${escapeHtml(item.title)}</h2>` +
+        `<div class="chap-head-meta">${wc.toLocaleString('id-ID')} kata &bull; Estimasi ~${readMin} menit baca</div>` +
+        `</div>`
+      );
+
+      let alt = 0;
+      const isChat = prefs.readMode === 'chat';
+      paras.forEach((raw, idx) => {
+        if (/^(\*{3,}|-{3,}|—{2,}|~{3,}|✦.*)$/.test(raw)) {
+          blocks.push(`<p class="scene-break" data-pidx="${idx}">&#10022; &#10022; &#10022;</p>`);
+          return;
+        }
+        const isDlg = isDialogueParagraph(raw);
+        const sp = speakers[idx] || '';
+        if (isChat) {
+          if (isDlg) {
+            const cls = ['chat-dialogue'];
+            if (alt % 2 === 1) cls.push('alt-side');
+            alt++;
+            if (sp && prefs.dlgAutoCharColor) cls.push('has-char-color', 'char-c' + getCharacterColorIdx(sp));
+            blocks.push(`<p class="${cls.join(' ')}" data-pidx="${idx}">${formatDialogueInnerHtml(raw, sp)}</p>`);
+          } else {
+            blocks.push(`<p class="chat-narration" data-pidx="${idx}">${escapeHtml(raw)}</p>`);
+          }
+        } else if (isDlg && prefs.dlgStyle !== 'none') {
+          const cls = ['dlg-para'];
+          if (alt % 2 === 1) cls.push('dlg-alt');
+          alt++;
+          if (sp && prefs.dlgAutoCharColor) cls.push('char-c' + getCharacterColorIdx(sp));
+          blocks.push(`<p class="${cls.join(' ')}" data-pidx="${idx}">${formatDialogueInnerHtml(raw, sp)}</p>`);
+        } else {
+          blocks.push(`<p data-pidx="${idx}">${escapeHtml(raw)}</p>`);
+        }
+      });
+      return blocks;
+    }
+
+    function applyReaderPrefsUI() {
+      const ov = document.getElementById('readerOverlay');
+      ['sepia','light','matcha','dark','amoled','slate'].forEach(t => ov.classList.remove('theme-' + t));
+      ov.classList.add('theme-' + (prefs.theme || 'sepia'));
+
+      document.querySelectorAll('#rModeCardsGrid .mode-card-btn').forEach(b => b.classList.toggle('active', b.dataset.rmode === prefs.readMode));
+      document.querySelectorAll('#rThemeSwatches .theme-swatch-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === prefs.theme));
+      document.querySelectorAll('#rFontPills [data-font]').forEach(b => b.classList.toggle('active', b.dataset.font === prefs.font));
+      document.querySelectorAll('[data-lh]').forEach(b => b.classList.toggle('active', Number(b.dataset.lh) === Number(prefs.lineHeight)));
+      document.querySelectorAll('[data-cols]').forEach(b => b.classList.toggle('active', Number(b.dataset.cols) === Number(prefs.columns)));
+      document.querySelectorAll('[data-para]').forEach(b => b.classList.toggle('active', b.dataset.para === prefs.paraStyle));
+
+      document.getElementById('rFontSizeLbl').textContent = `${prefs.fontSizePx}px`;
+      syncDialogUI();
+
+      const art = document.getElementById('readerArticle');
+      const innerL = document.getElementById('bookInnerLeft');
+      const innerR = document.getElementById('bookInnerRight');
+      [art, innerL, innerR].forEach(el => {
+        el.style.fontFamily = FONT_FAMILIES[prefs.font] || FONT_FAMILIES.serif;
+        el.style.fontSize = `${prefs.fontSizePx}px`;
+        el.style.lineHeight = String(prefs.lineHeight);
+        el.classList.toggle('book-indent', prefs.paraStyle === 'book');
+        applyDlgScopeClasses(el);
+      });
+      art.classList.toggle('dual-col', prefs.columns === 2 && window.innerWidth >= 760);
+      art.classList.toggle('style-chat', prefs.readMode === 'chat');
+    }
+
+    function renderActiveReadingStage(preservePos = false) {
+      const item = chapterList.find(x => x.id === readingId);
+      if (!item) return;
+
+      const prevRatio = preservePos ? (item.scrollRatio || 0) : (item.scrollRatio || 0);
+      const scrollBox = document.getElementById('readerScrollBox');
+      const bookStage = document.getElementById('bookStageWrap');
+      const blocks = buildChapterBlocks(item);
+
+      if (isPaginatedMode()) {
+        scrollBox.classList.add('hidden');
+        bookStage.classList.remove('hidden');
+        document.getElementById('bookPaper').classList.toggle('card-style', prefs.readMode === 'slide');
+        paginateBlocks(blocks);
+        const step = isSpreadActive() ? 2 : 1;
+        let targetIdx = Math.round(prevRatio * Math.max(0, bookPages.length - 1));
+        if (step === 2 && targetIdx % 2 === 1) targetIdx--;
+        currentPageIdx = Math.max(0, Math.min(Math.max(0, bookPages.length - 1), targetIdx));
+        renderCurrentBookPage();
+      } else {
+        bookStage.classList.add('hidden');
+        scrollBox.classList.remove('hidden');
+        const art = document.getElementById('readerArticle');
+        art.innerHTML = blocks.join('');
+        requestAnimationFrame(() => {
+          const maxScroll = Math.max(1, scrollBox.scrollHeight - scrollBox.clientHeight);
+          scrollBox.scrollTop = Math.round(prevRatio * maxScroll);
+          updateScrollProgressUI();
+        });
+      }
+    }
+
+    function paginateBlocks(blocks) {
+      const shell = document.getElementById('bookShell');
+      const spread = isSpreadActive();
+      shell.classList.toggle('spread-mode', spread);
+      document.getElementById('bookPaneRight').classList.toggle('hidden', !spread);
+
+      const pane = document.getElementById('bookPaneLeft');
+      const inner = document.getElementById('bookInnerLeft');
+      const rect = inner.getBoundingClientRect();
+      const availW = Math.max(220, Math.floor(rect.width || (pane.clientWidth - 48) || 320));
+      const availH = Math.max(220, Math.floor(rect.height || (pane.clientHeight - 56) || 460));
+
+      const meas = document.getElementById('pageMeasurer');
+      meas.className = 'page-measurer book-page-inner dlg-scope';
+      meas.classList.toggle('book-indent', prefs.paraStyle === 'book');
+      applyDlgScopeClasses(meas);
+      meas.style.width = `${availW}px`;
+      meas.style.fontFamily = FONT_FAMILIES[prefs.font] || FONT_FAMILIES.serif;
+      meas.style.fontSize = `${prefs.fontSizePx}px`;
+      meas.style.lineHeight = String(prefs.lineHeight);
+      meas.innerHTML = '';
+
+      bookPages = [];
+      let curHtml = [];
+
+      for (const blk of blocks) {
+        const tmp = document.createElement('div');
+        tmp.innerHTML = blk;
+        const node = tmp.firstElementChild;
+        if (!node) continue;
+        meas.appendChild(node);
+        if (meas.scrollHeight > availH && curHtml.length > 0) {
+          meas.removeChild(node);
+          bookPages.push(curHtml.join(''));
+          meas.innerHTML = '';
+          meas.appendChild(node);
+          curHtml = [blk];
+        } else {
+          curHtml.push(blk);
+        }
+      }
+      if (curHtml.length) bookPages.push(curHtml.join(''));
+      if (!bookPages.length) bookPages = ['<p>Halaman kosong.</p>'];
+      meas.innerHTML = '';
+    }
+
+    function renderCurrentBookPage() {
+      const spread = isSpreadActive();
+      const total = bookPages.length;
+      document.getElementById('bookInnerLeft').innerHTML = bookPages[currentPageIdx] || '';
+      document.getElementById('bookFootPageL').textContent = `${currentPageIdx + 1} / ${total}`;
+
+      if (spread) {
+        const rightIdx = currentPageIdx + 1;
+        document.getElementById('bookInnerRight').innerHTML = bookPages[rightIdx] || '';
+        document.getElementById('bookFootPageR').textContent = rightIdx < total ? `${rightIdx + 1} / ${total}` : '';
+        document.getElementById('rBottomCounter').textContent = `Hal ${currentPageIdx + 1}${rightIdx < total ? '-' + (rightIdx + 1) : ''} / ${total}`;
+      } else {
+        document.getElementById('rBottomCounter').textContent = `Hal ${currentPageIdx + 1} / ${total}`;
+      }
+
+      const ratio = total <= 1 ? 1 : (currentPageIdx / (total - 1));
+      document.getElementById('rProgressFill').style.width = `${Math.round(ratio * 100)}%`;
+      const item = chapterList.find(x => x.id === readingId);
+      if (item) { item.scrollRatio = ratio; saveStorage(); }
+
+      const step = spread ? 2 : 1;
+      document.getElementById('btnRPrev').disabled = currentPageIdx <= 0;
+      document.getElementById('btnRNext').disabled = (currentPageIdx + step) >= total;
+    }
+
+    function turnBookPage(dir) {
+      if (!isPaginatedMode() || isFlipping) return;
+      const step = isSpreadActive() ? 2 : 1;
+      const nextIdx = currentPageIdx + (dir * step);
+      if (nextIdx < 0 || nextIdx >= bookPages.length) return;
+
+      if (prefs.readMode === 'flip') {
+        isFlipping = true;
+        const host = document.getElementById('flipLeafHost');
+        const leaf = document.createElement('div');
+        leaf.className = 'flip-leaf ' + (dir > 0 ? 'anim-flip-next' : 'anim-flip-prev');
+        const paneHtml = dir > 0
+          ? (isSpreadActive() ? document.getElementById('bookPaneRight').innerHTML : document.getElementById('bookPaneLeft').innerHTML)
+          : '';
+        leaf.innerHTML = `<div class="book-page-pane" style="width:100%;height:100%;">${paneHtml}</div>`;
+        host.innerHTML = '';
+        host.appendChild(leaf);
+
+        currentPageIdx = nextIdx;
+        renderCurrentBookPage();
+        setTimeout(() => { host.innerHTML = ''; isFlipping = false; }, 460);
+      } else {
+        currentPageIdx = nextIdx;
+        renderCurrentBookPage();
+        const paper = document.getElementById('bookPaper');
+        paper.classList.remove('anim-slide-next', 'anim-slide-prev');
+        void paper.offsetWidth;
+        paper.classList.add(dir > 0 ? 'anim-slide-next' : 'anim-slide-prev');
+      }
+    }
+
+    function handleBottomPrev() {
+      if (isPaginatedMode()) turnBookPage(-1);
+      else document.getElementById('readerScrollBox').scrollBy({ top: -window.innerHeight * 0.8, behavior: 'smooth' });
+    }
+
+    function handleBottomNext() {
+      if (isPaginatedMode()) turnBookPage(1);
+      else document.getElementById('readerScrollBox').scrollBy({ top: window.innerHeight * 0.8, behavior: 'smooth' });
+    }
+
+    function onReaderScroll() {
+      if (isPaginatedMode()) return;
+      updateScrollProgressUI();
+    }
+
+    function updateScrollProgressUI() {
+      const box = document.getElementById('readerScrollBox');
+      const maxS = Math.max(1, box.scrollHeight - box.clientHeight);
+      const ratio = Math.max(0, Math.min(1, box.scrollTop / maxS));
+      const pct = Math.round(ratio * 100);
+      document.getElementById('rProgressFill').style.width = `${pct}%`;
+      document.getElementById('rBottomCounter').textContent = `${pct}% dibaca`;
+      const item = chapterList.find(x => x.id === readingId);
+      if (item) { item.scrollRatio = ratio; saveStorage(); }
+    }
+
+    function setRPref(key, val) {
+      prefs[key] = val;
+      savePrefs();
+      applyReaderPrefsUI();
+      renderActiveReadingStage(true);
+    }
+
+    function adjustRFont(delta) {
+      prefs.fontSizePx = Math.max(13, Math.min(30, (prefs.fontSizePx || 18) + delta));
+      savePrefs();
+      applyReaderPrefsUI();
+      renderActiveReadingStage(true);
+    }
+
+    function toggleRSettings() {
+      const d = document.getElementById('rSettingsDrawer');
+      const bd = document.getElementById('rSettingsBackdrop');
+      const willOpen = d.classList.contains('hidden');
+      d.classList.toggle('hidden', !willOpen);
+      bd.classList.toggle('hidden', !willOpen);
+    }
+    function hideRSettings() {
+      document.getElementById('rSettingsDrawer').classList.add('hidden');
+      document.getElementById('rSettingsBackdrop').classList.add('hidden');
+    }
+
+    function toggleRZen() {
+      hideRSettings();
+      document.getElementById('readerOverlay').classList.toggle('zen-hide');
+      if (isPaginatedMode()) scheduleRepaginate();
+    }
+
+    function scheduleRepaginate() {
+      clearTimeout(repaginateTimer);
+      repaginateTimer = setTimeout(() => {
+        if (readingId && isPaginatedMode() && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+          renderActiveReadingStage(true);
+        }
+      }, 150);
+    }
+
+    // LANDSCAPE MODE
+    async function toggleLandscapeMode() {
+      const ov = document.getElementById('readerOverlay');
+      const btn = document.getElementById('btnRLandscape');
+      if (!isLandscapeActive) {
+        isLandscapeActive = true;
+        try {
+          if (document.documentElement.requestFullscreen && !document.fullscreenElement) {
+            await document.documentElement.requestFullscreen();
+          }
+          if (screen.orientation && screen.orientation.lock) {
+            await screen.orientation.lock('landscape');
+            landscapeModeType = 'native';
+          } else {
+            throw new Error('fallback');
+          }
+        } catch (e) {
+          if (window.innerHeight > window.innerWidth) {
+            ov.classList.add('css-landscape');
+            landscapeModeType = 'css';
+          } else {
+            landscapeModeType = 'wide';
+          }
+        }
+        btn.classList.add('active');
+        scheduleRepaginate();
+      } else {
+        exitLandscapeIfActive();
+        scheduleRepaginate();
+      }
+    }
+
+    function exitLandscapeIfActive() {
+      if (!isLandscapeActive) return;
+      isLandscapeActive = false;
+      const ov = document.getElementById('readerOverlay');
+      ov.classList.remove('css-landscape');
+      document.getElementById('btnRLandscape').classList.remove('active');
+      if (landscapeModeType === 'native') {
+        try { if (screen.orientation && screen.orientation.unlock) screen.orientation.unlock(); } catch (e) {}
+        try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+      }
+      landscapeModeType = 'none';
+    }
+
+    // AUTO-SCROLL
+    function toggleRAutoScroll() {
+      if (autoScrollTimer) {
+        stopRAutoScroll();
+        showToast('Auto-Gulir dihentikan');
+        return;
+      }
+      if (isPaginatedMode()) setRPref('readMode', 'scroll');
+      const box = document.getElementById('readerScrollBox');
+      document.getElementById('btnRAutoScroll').classList.add('active');
+      autoScrollTimer = setInterval(() => {
+        box.scrollTop += 1;
+        if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) stopRAutoScroll();
+      }, 36);
+      showToast('Auto-Gulir aktif');
+    }
+
+    function stopRAutoScroll() {
+      if (autoScrollTimer) { clearInterval(autoScrollTimer); autoScrollTimer = null; }
+      const btn = document.getElementById('btnRAutoScroll');
+      if (btn) btn.classList.remove('active');
+    }
+
+    // WEB SPEECH TTS
+    function toggleRTTS() {
+      if (ttsPlaying) { stopRTTS(); showToast('Pembaca suara dihentikan'); return; }
+      if (!('speechSynthesis' in window)) { showToast('Browser tidak mendukung TTS', true); return; }
+      const container = isPaginatedMode() ? document.getElementById('bookPaper') : document.getElementById('readerArticle');
+      ttsNodes = Array.from(container.querySelectorAll('p[data-pidx]'));
+      if (!ttsNodes.length) return;
+      ttsPlaying = true;
+      ttsIdx = 0;
+      document.getElementById('btnRTts').classList.add('active');
+      speakNextNode();
+    }
+
+    function speakNextNode() {
+      if (!ttsPlaying || ttsIdx >= ttsNodes.length) { stopRTTS(); return; }
+      ttsNodes.forEach(n => n.classList.remove('tts-active'));
+      const node = ttsNodes[ttsIdx];
+      node.classList.add('tts-active');
+      if (!isPaginatedMode()) node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const u = new SpeechSynthesisUtterance(node.textContent || '');
+      u.lang = 'id-ID';
+      u.rate = 1.05;
+      u.onend = () => { if (ttsPlaying) { ttsIdx++; speakNextNode(); } };
+      u.onerror = () => stopRTTS();
+      window.speechSynthesis.cancel();
+      window.speechSynthesis.speak(u);
+    }
+
+    function stopRTTS() {
+      ttsPlaying = false;
+      try { if ('speechSynthesis' in window) window.speechSynthesis.cancel(); } catch (e) {}
+      ttsNodes.forEach(n => n.classList.remove('tts-active'));
+      ttsNodes = [];
+      const btn = document.getElementById('btnRTts');
+      if (btn) btn.classList.remove('active');
+    }
+
+    // TOUCH SWIPE, TAP ZONES & QUOTE CLICK
+    function initReaderInteractions() {
+      const stage = document.getElementById('bookStageWrap');
+      let startX = 0, startY = 0;
+
+      stage.addEventListener('touchstart', e => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', e => {
+        if (!isPaginatedMode() || isQuotePickMode || !e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        const primaryDelta = landscapeModeType === 'css' ? dy : dx;
+        const crossDelta = landscapeModeType === 'css' ? dx : dy;
+        if (Math.abs(primaryDelta) > 42 && Math.abs(primaryDelta) > Math.abs(crossDelta)) {
+          turnBookPage(primaryDelta < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      stage.addEventListener('click', e => {
+        if (isQuotePickMode) {
+          const p = e.target.closest('p[data-pidx]');
+          if (p) saveParagraphAsQuote(p.textContent);
+          return;
+        }
+        if (!isPaginatedMode()) return;
+        const r = stage.getBoundingClientRect();
+        const rel = landscapeModeType === 'css'
+          ? (e.clientY - r.top) / Math.max(1, r.height)
+          : (e.clientX - r.left) / Math.max(1, r.width);
+        if (rel < 0.30) turnBookPage(-1);
+        else if (rel > 0.70) turnBookPage(1);
+      });
+
+      document.getElementById('readerArticle').addEventListener('click', e => {
+        if (!isQuotePickMode) return;
+        const p = e.target.closest('p[data-pidx]');
+        if (p) saveParagraphAsQuote(p.textContent);
+      });
+
+      document.addEventListener('keydown', e => {
+        if (document.getElementById('readerOverlay').classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight') handleBottomNext();
+        else if (e.key === 'ArrowLeft') handleBottomPrev();
+        else if (e.key === 'Escape') closeReader();
+      });
+
+      window.addEventListener('resize', scheduleRepaginate);
+    }
+
+    // PWA INSTALL & SERVICE WORKER
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('btnInstallPwa').classList.remove('hidden');
+    });
+
+    async function installPWA() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      document.getElementById('btnInstallPwa').classList.add('hidden');
+    }
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // INIT
+    (function initApp() {
+      loadAllData();
+      setAppTheme(prefs.appTheme || 'paper');
+      updateDraftWords();
+      suggestNextNovelBab();
+      syncDialogUI();
+      renderEditorCharRoster();
+      renderDialogPreview();
+      renderLibraryList();
+      renderFavoriteQuotes();
+      initReaderInteractions();
+    })();
+  </script>
+</body>
+</html>
