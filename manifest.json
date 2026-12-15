@@ -1,7 +1,7 @@
 {
   "name": "Novel Reader — Pembaca Novel Digital",
   "short_name": "Novel Reader",
-  "description": "Aplikasi pembaca novel digital umum yang ringan, bersih, fokus membaca, dan 100% offline.",
+  "description": "Novel Reader v1.1: Pembaca novel digital umum dengan dukungan ilustrasi portrait (hingga 20 gambar/bab + ZIP), ringan, dan 100% offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f5f7fa" id="metaThemeColor" />
-  <meta name="description" content="Novel Reader — Aplikasi pembaca novel digital umum yang ringan, bersih, fokus membaca, dan 100% offline." />
+  <meta name="description" content="Novel Reader v1.1 — Pembaca novel digital umum dengan ilustrasi portrait (hingga 20 gambar/bab + ZIP), ringan, fokus membaca, dan 100% offline." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -943,6 +943,293 @@
     .toast.error { border-color: #ef4444; }
     .hidden { display: none !important; }
     footer { text-align: center; margin-top: 22px; font-size: 0.74rem; color: var(--text-muted); }
+
+    /* ===================================================== */
+    /* NOVEL READER v1.1 — PORTRAIT ILLUSTRATION SYSTEM      */
+    /* ===================================================== */
+    .book-page-pane:has(.splash-illus) {
+      padding: 8px 8px 30px 8px;
+    }
+    .book-page-pane:has(.splash-illus.fit-cover) {
+      padding: 0 !important;
+    }
+    .book-splash-page.splash-illus {
+      flex: 1;
+      height: 100%;
+      min-height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .illus-portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin: 1.25em auto;
+      padding: 10px 10px 12px;
+      border-radius: 13px;
+      border: 1px solid var(--r-border);
+      background: rgba(128, 128, 128, 0.045);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center !important;
+      text-indent: 0 !important;
+      break-inside: avoid;
+      overflow: hidden;
+    }
+    .book-splash-page.splash-illus .illus-portrait-frame {
+      max-width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 6px 6px 8px;
+      border: none;
+      background: transparent;
+      justify-content: space-between;
+    }
+    .illus-ribbon {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--r-accent);
+      opacity: 0.88;
+      margin-bottom: 6px;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .illus-img-matte {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      border-radius: 9px;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .book-splash-page.splash-illus .illus-img-matte {
+      flex: 1 1 auto;
+      min-height: 0;
+      height: 100%;
+    }
+    .illus-img-clickable {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      max-height: 78vh;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+    .book-splash-page.splash-illus .illus-img-clickable {
+      width: 100%;
+      height: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      box-shadow: none;
+    }
+
+    /* Full-bleed Portrait Cover Mode in Book/Slide */
+    .book-splash-page.splash-illus.fit-cover {
+      background: #070b12;
+    }
+    .book-splash-page.splash-illus.fit-cover .illus-portrait-frame {
+      padding: 0;
+      border-radius: 0;
+      background: #070b12;
+    }
+    .book-splash-page.splash-illus.fit-cover .illus-ribbon {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      margin: 0;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: rgba(8, 12, 22, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      backdrop-filter: blur(4px);
+    }
+    .book-splash-page.splash-illus.fit-cover .illus-img-matte {
+      position: absolute;
+      inset: 0;
+      border-radius: 0;
+      padding: 0 !important;
+      background: #070b12 !important;
+    }
+    .book-splash-page.splash-illus.fit-cover .illus-img-clickable {
+      object-fit: cover !important;
+      border-radius: 0 !important;
+      mix-blend-mode: normal !important;
+    }
+    .book-splash-page.splash-illus.fit-cover .illus-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 6;
+      margin: 0;
+      max-width: 100%;
+      padding: 24px 16px 32px;
+      background: linear-gradient(180deg, transparent 0%, rgba(5, 8, 15, 0.76) 36%, rgba(5, 8, 15, 0.94) 100%);
+      color: #f8fafc;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+    }
+
+    /* Optional Monochrome Ink Sketch + Paper Blend */
+    .theme-dark .illus-img-matte.sketch-on,
+    .theme-amoled .illus-img-matte.sketch-on,
+    .theme-slate .illus-img-matte.sketch-on {
+      background: #e2dac9;
+      padding: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .illus-img-matte.sketch-on .illus-img-clickable {
+      filter: grayscale(1) contrast(1.12) brightness(1.03);
+      mix-blend-mode: multiply;
+    }
+
+    .illus-caption {
+      margin-top: 8px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--r-muted);
+      line-height: 1.44;
+      max-width: 94%;
+      flex-shrink: 0;
+    }
+
+    .illus-missing-box {
+      width: 100%;
+      max-width: 440px;
+      margin: 0.9em auto;
+      padding: 16px 14px;
+      border-radius: 12px;
+      border: 1.5px dashed var(--r-border);
+      background: rgba(128, 128, 128, 0.06);
+      color: var(--r-muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .illus-missing-box:hover { border-color: var(--r-accent); color: var(--r-accent); }
+
+    /* Illustration Manager Modal (Portrait Thumbnails 2:3) */
+    .illus-upload-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0f766e 0%, #1e3a5f 100%);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .illus-upload-label input { display: none; }
+
+    .illus-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 520px) { .illus-slots-grid { grid-template-columns: 1fr; } }
+
+    .illus-slot-card {
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .illus-slot-card.has-img { border-color: var(--primary); }
+
+    .illus-slot-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 220px;
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      border: 1px dashed var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 6px;
+    }
+    .illus-slot-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 6px;
+    }
+    .illus-slot-thumb.sketch-prev img { filter: grayscale(1) contrast(1.12); }
+
+    /* Fullscreen Zoom Lightbox */
+    .illus-lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9850;
+      background: rgba(7, 11, 20, 0.93);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      gap: 12px;
+    }
+    .illus-lightbox-img {
+      max-width: 96vw;
+      max-height: 82vh;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+    }
+    .illus-lightbox-cap {
+      color: #f8fafc;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      text-align: center;
+      max-width: 640px;
+    }
+    .illus-lightbox-close {
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(15, 23, 42, 0.85);
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -964,7 +1251,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Novel Reader <span class="ver-tag">v1.0</span></h1>
+          <h1>Novel Reader <span class="ver-tag">v1.1</span></h1>
           <span class="tagline-text">Pembaca Novel Digital — Ringan, Fokus &amp; Nyaman untuk Semua Judul</span>
         </div>
       </div>
@@ -998,13 +1285,14 @@
             <button type="button" class="btn-mini info" onclick="pasteToDraft(true)">+ Sambung</button>
             <button type="button" class="btn-mini purple" onclick="tidyDraft()">Rapikan</button>
             <button type="button" class="btn-mini purple" onclick="splitEditorDialogues()">&#9986; Pisah Dialog</button>
+            <button type="button" class="btn-mini accent" onclick="insertIllusTagInDraft()" title="Sisipkan penanda Ilustrasi Portrait di posisi kursor">&#128444; + Ilustrasi</button>
             <button type="button" class="btn-mini hidden" id="btnUndoDraftFmt" onclick="undoDraftFormat()">&#8617; Undo</button>
             <button type="button" class="btn-mini accent" onclick="loadSampleStory()">Contoh</button>
             <button type="button" class="btn-mini danger" onclick="clearDraft()">Kosongkan</button>
           </div>
         </div>
 
-        <textarea id="draftTextarea" class="paste-editor" placeholder="Tempel isi bab novelmu di sini...&#10;&#10;Isi Judul Novel, Bab, dan Judul Bab di bawah, lalu klik Simpan untuk langsung membacanya." oninput="updateDraftWords()"></textarea>
+        <textarea id="draftTextarea" class="paste-editor" placeholder="Tempel isi bab novelmu di sini...&#10;&#10;Tips Ilustrasi Portrait: sisipkan penanda [Ilustrasi 1: keterangan] s/d [Ilustrasi 20: ...] di posisi yang diinginkan, lalu unggah gambarnya di tombol Ilustrasi." oninput="updateDraftWords()"></textarea>
 
         <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span style="font-size:0.75rem; color:var(--text-muted);">Atau muat dari file <strong>.txt / .md</strong>:</span>
@@ -1149,7 +1437,7 @@
     </section>
 
     <footer>
-      <strong>Novel Reader v1.0</strong> &bull; Pembaca Novel Digital Umum &bull; 100% Offline &amp; Bebas Gangguan
+      <strong>Novel Reader v1.1</strong> &bull; Pembaca Novel Digital Umum + Ilustrasi Portrait &bull; 100% Offline
     </footer>
   </div>
 
@@ -1165,6 +1453,45 @@
       </div>
       <div id="chapActionModalBody"></div>
     </div>
+  </div>
+
+
+  <!-- MODAL KELOLA 20 ILUSTRASI PORTRAIT (NOVEL READER v1.1) -->
+  <div class="modal-backdrop hidden" id="illusModalBackdrop" onclick="if(event.target===this)closeIllusModal()">
+    <div class="modal-box" style="max-width:700px;">
+      <div class="card-head" style="margin-bottom:10px;">
+        <div>
+          <div class="card-title" style="font-size:1rem;">&#128444; Ilustrasi Portrait Bab (1–20)</div>
+          <div id="illusModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Novel · Bab</div>
+        </div>
+        <button type="button" class="btn-mini danger" onclick="closeIllusModal()">&#10005; Tutup</button>
+      </div>
+
+      <div class="modal-section" style="padding:11px 12px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <label class="illus-upload-label">
+            <span>&#10133; Upload Gambar / File ZIP (1–20)</span>
+            <input type="file" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
+          </label>
+          <div class="btn-group">
+            <button type="button" class="btn-mini info" id="btnToggleFitModal" onclick="toggleIllusFitMode()">&#128444; Mode: Utuh</button>
+            <button type="button" class="btn-mini purple" id="btnToggleSketchModal" onclick="toggleIllusSketchFilter()">&#127912; Sketsa H&amp;P: OFF</button>
+          </div>
+        </div>
+        <div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px; line-height:1.45;">
+          Dioptimalkan untuk gambar <strong>Portrait (9:16 / 2:3 / 3:4)</strong>. Upload sekaligus atau pakai file <strong>.ZIP</strong> — nama file berisi angka <code>1–20</code> otomatis masuk ke slot <strong>Ilustrasi 1–20</strong>. Penanda di teks: <code>[Ilustrasi 1: keterangan]</code>.
+        </div>
+      </div>
+
+      <div class="illus-slots-grid" id="illusSlotsGrid"></div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN ZOOM LIGHTBOX ILUSTRASI -->
+  <div class="illus-lightbox-backdrop hidden" id="illusLightbox" onclick="closeIllusLightbox()">
+    <button type="button" class="illus-lightbox-close" onclick="closeIllusLightbox()">&#10005; Tutup</button>
+    <img class="illus-lightbox-img" id="illusLightboxImg" src="" alt="Ilustrasi Portrait" onclick="event.stopPropagation()" />
+    <div class="illus-lightbox-cap hidden" id="illusLightboxCap"></div>
   </div>
 
   <!-- ===================================================== -->
@@ -1261,6 +1588,16 @@
           </div>
 
           <div>
+            <span class="r-set-lbl">Ilustrasi Portrait</span>
+            <div class="r-pill-row">
+              <button type="button" class="r-btn" id="btnRFitContain" onclick="setRPref('illusFit','contain')">&#128444; Utuh (Portrait)</button>
+              <button type="button" class="r-btn" id="btnRFitCover" onclick="setRPref('illusFit','cover')">&#128241; Penuh Layar</button>
+              <button type="button" class="r-btn" id="btnRSketchFilter" onclick="toggleIllusSketchFilter()">&#127912; Sketsa H&amp;P: OFF</button>
+              <button type="button" class="r-btn" onclick="hideRSettings(); if(readingId) openIllusModal(readingId);">&#10133; Kelola</button>
+            </div>
+          </div>
+
+          <div>
             <span class="r-set-lbl">Gaya Dialog</span>
             <div class="r-pill-row" id="readerDlgQuickRow">
               <button type="button" class="r-btn active" id="btnReaderAutoChar" onclick="toggleDlgBoolPref('dlgAutoCharColor')">&#127912; Warna: ON</button>
@@ -1347,7 +1684,9 @@
       dlgStyle: 'bar',      // 'bar' | 'bubble' | 'card' | 'none'
       dlgAutoCharColor: true,
       dlgShowSpeakerTag: true,
-      dlgAutoSplitRead: true
+      dlgAutoSplitRead: true,
+      illusFit: 'contain',        // 'contain' | 'cover'
+      illusSketchFilter: false
     };
 
     const FONT_FAMILIES = {
@@ -1463,6 +1802,537 @@
         renderFavoriteQuotes();
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+
+    // =========================================================
+    // NOVEL READER v1.1: PORTRAIT ILLUSTRATION ENGINE (1-20 + ZIP)
+    // =========================================================
+    const ILLUS_DB_NAME = 'NovelReader_Illus_v1';
+    const ILLUS_DB_STORE = 'illustrations';
+    let illusDbPromise = null;
+    const chapterIllusMap = {}; // chapId -> { '1': { name, sizeKB, caption, url }, ... }
+    let activeIllusModalChapId = null;
+
+    const ILLUS_SLOTS = [
+      { id: '1',  roman: 'I',     label: 'Ilustrasi 1' },
+      { id: '2',  roman: 'II',    label: 'Ilustrasi 2' },
+      { id: '3',  roman: 'III',   label: 'Ilustrasi 3' },
+      { id: '4',  roman: 'IV',    label: 'Ilustrasi 4' },
+      { id: '5',  roman: 'V',     label: 'Ilustrasi 5' },
+      { id: '6',  roman: 'VI',    label: 'Ilustrasi 6' },
+      { id: '7',  roman: 'VII',   label: 'Ilustrasi 7' },
+      { id: '8',  roman: 'VIII',  label: 'Ilustrasi 8' },
+      { id: '9',  roman: 'IX',    label: 'Ilustrasi 9' },
+      { id: '10', roman: 'X',     label: 'Ilustrasi 10' },
+      { id: '11', roman: 'XI',    label: 'Ilustrasi 11' },
+      { id: '12', roman: 'XII',   label: 'Ilustrasi 12' },
+      { id: '13', roman: 'XIII',  label: 'Ilustrasi 13' },
+      { id: '14', roman: 'XIV',   label: 'Ilustrasi 14' },
+      { id: '15', roman: 'XV',    label: 'Ilustrasi 15' },
+      { id: '16', roman: 'XVI',   label: 'Ilustrasi 16' },
+      { id: '17', roman: 'XVII',  label: 'Ilustrasi 17' },
+      { id: '18', roman: 'XVIII', label: 'Ilustrasi 18' },
+      { id: '19', roman: 'XIX',   label: 'Ilustrasi 19' },
+      { id: '20', roman: 'XX',    label: 'Ilustrasi 20' }
+    ];
+
+    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*(20|1[0-9]|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
+
+    function openIllusDB() {
+      if (illusDbPromise) return illusDbPromise;
+      if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+      illusDbPromise = new Promise(resolve => {
+        try {
+          const req = indexedDB.open(ILLUS_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(ILLUS_DB_STORE)) db.createObjectStore(ILLUS_DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) { resolve(null); }
+      });
+      return illusDbPromise;
+    }
+
+    function getIllusDbKey(chapId, slot) {
+      return `illus:${chapId}:${slot}`;
+    }
+
+    function getChapterIllusObj(chapId, slot) {
+      return (chapterIllusMap[chapId] && chapterIllusMap[chapId][slot]) ? chapterIllusMap[chapId][slot] : null;
+    }
+
+    function getChapterIllusCount(chapId) {
+      const m = chapterIllusMap[chapId];
+      if (!m) return 0;
+      return ILLUS_SLOTS.filter(s => Boolean(m[s.id] && m[s.id].url)).length;
+    }
+
+    async function loadAllChapterIllustrations() {
+      const db = await openIllusDB();
+      if (!db) return;
+      const entries = await new Promise(resolve => {
+        try {
+          const out = [];
+          const tx = db.transaction(ILLUS_DB_STORE, 'readonly');
+          const req = tx.objectStore(ILLUS_DB_STORE).openCursor();
+          req.onsuccess = ev => {
+            const cur = ev.target.result;
+            if (cur) {
+              out.push({ key: String(cur.key), val: cur.value });
+              cur.continue();
+            } else resolve(out);
+          };
+          req.onerror = () => resolve([]);
+        } catch (e) { resolve([]); }
+      });
+
+      for (const { key, val } of entries) {
+        if (!key.startsWith('illus:') || !val || !val.blob) continue;
+        const rest = key.slice(6);
+        const lastColon = rest.lastIndexOf(':');
+        if (lastColon <= 0) continue;
+        const chapId = rest.slice(0, lastColon);
+        const slot = rest.slice(lastColon + 1);
+        if (!chapterIllusMap[chapId]) chapterIllusMap[chapId] = {};
+        if (chapterIllusMap[chapId][slot] && chapterIllusMap[chapId][slot].url) {
+          URL.revokeObjectURL(chapterIllusMap[chapId][slot].url);
+        }
+        chapterIllusMap[chapId][slot] = {
+          name: val.name || `${slot}.webp`,
+          sizeKB: val.sizeKB || Math.max(1, Math.round(val.blob.size / 1024)),
+          caption: typeof val.caption === 'string' ? val.caption : '',
+          url: URL.createObjectURL(val.blob)
+        };
+      }
+      renderLibraryList();
+    }
+
+    // Preserve sharp Portrait aspect ratio (max 1400px on longest side)
+    function resizePortraitToWebP(file, maxSide = 1400, quality = 0.88) {
+      return new Promise(resolve => {
+        const img = new Image();
+        const tmpUrl = URL.createObjectURL(file);
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            const longest = Math.max(w, h);
+            if (longest > maxSide) {
+              const scale = maxSide / longest;
+              w = Math.round(w * scale);
+              h = Math.round(h * scale);
+            }
+            const cv = document.createElement('canvas');
+            cv.width = Math.max(1, w);
+            cv.height = Math.max(1, h);
+            const ctx = cv.getContext('2d');
+            ctx.imageSmoothingEnabled = true;
+            ctx.imageSmoothingQuality = 'high';
+            ctx.drawImage(img, 0, 0, cv.width, cv.height);
+            cv.toBlob(blob => {
+              URL.revokeObjectURL(tmpUrl);
+              resolve(blob || file);
+            }, 'image/webp', quality);
+          } catch (e) {
+            URL.revokeObjectURL(tmpUrl);
+            resolve(file);
+          }
+        };
+        img.onerror = () => { URL.revokeObjectURL(tmpUrl); resolve(file); };
+        img.src = tmpUrl;
+      });
+    }
+
+    async function saveChapterIllus(chapId, slot, file, silent = false) {
+      if (!chapId || !slot || !file) return;
+      const webpBlob = await resizePortraitToWebP(file, 1400, 0.88);
+      const sizeKB = Math.max(1, Math.round(webpBlob.size / 1024));
+      const existing = getChapterIllusObj(chapId, slot);
+      const keepCap = (existing && existing.caption) || '';
+
+      if (!chapterIllusMap[chapId]) chapterIllusMap[chapId] = {};
+      if (existing && existing.url) URL.revokeObjectURL(existing.url);
+      const url = URL.createObjectURL(webpBlob);
+      chapterIllusMap[chapId][slot] = { name: file.name, sizeKB, caption: keepCap, url };
+
+      const db = await openIllusDB();
+      if (db) {
+        await new Promise(resolve => {
+          try {
+            const tx = db.transaction(ILLUS_DB_STORE, 'readwrite');
+            tx.objectStore(ILLUS_DB_STORE).put({
+              chapId, slot, name: file.name, sizeKB, caption: keepCap, updatedAt: Date.now(), blob: webpBlob
+            }, getIllusDbKey(chapId, slot));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      if (!silent) {
+        renderIllusModalSlots();
+        renderLibraryList();
+        if (readingId === chapId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+          renderActiveReadingStage(true);
+        }
+        showToast(`🖼️ Ilustrasi ${slot} tersimpan (${sizeKB} KB)!`);
+      }
+    }
+
+    async function updateChapterIllusCaption(chapId, slot, caption) {
+      const cur = getChapterIllusObj(chapId, slot);
+      if (!cur) return;
+      cur.caption = String(caption || '').trim();
+      const db = await openIllusDB();
+      if (db) {
+        await new Promise(resolve => {
+          try {
+            const tx = db.transaction(ILLUS_DB_STORE, 'readwrite');
+            const st = tx.objectStore(ILLUS_DB_STORE);
+            const req = st.get(getIllusDbKey(chapId, slot));
+            req.onsuccess = () => {
+              const rec = req.result;
+              if (rec) { rec.caption = cur.caption; st.put(rec, getIllusDbKey(chapId, slot)); }
+            };
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      if (readingId === chapId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+    }
+
+    async function removeChapterIllus(chapId, slot) {
+      const cur = getChapterIllusObj(chapId, slot);
+      if (cur && cur.url) URL.revokeObjectURL(cur.url);
+      if (chapterIllusMap[chapId]) delete chapterIllusMap[chapId][slot];
+      const db = await openIllusDB();
+      if (db) {
+        await new Promise(resolve => {
+          try {
+            const tx = db.transaction(ILLUS_DB_STORE, 'readwrite');
+            tx.objectStore(ILLUS_DB_STORE).delete(getIllusDbKey(chapId, slot));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+      renderIllusModalSlots();
+      renderLibraryList();
+      if (readingId === chapId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+      showToast(`Ilustrasi ${slot} dihapus`);
+    }
+
+    async function purgeChapterIllus(chapId) {
+      const map = chapterIllusMap[chapId];
+      if (map) {
+        Object.values(map).forEach(o => { if (o && o.url) URL.revokeObjectURL(o.url); });
+        delete chapterIllusMap[chapId];
+      }
+      const db = await openIllusDB();
+      if (db) {
+        await new Promise(resolve => {
+          try {
+            const tx = db.transaction(ILLUS_DB_STORE, 'readwrite');
+            const st = tx.objectStore(ILLUS_DB_STORE);
+            ILLUS_SLOTS.forEach(s => st.delete(getIllusDbKey(chapId, s.id)));
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => resolve();
+          } catch (e) { resolve(); }
+        });
+      }
+    }
+
+    // 100% Offline Pure-JS ZIP Extractor (STORE + DEFLATE)
+    async function extractImagesFromZipFile(zipFile) {
+      const buf = await zipFile.arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      const dv = new DataView(buf);
+      const dec = new TextDecoder('utf-8');
+
+      let eocd = -1;
+      const minPos = Math.max(0, u8.length - 65557);
+      for (let i = u8.length - 22; i >= minPos; i--) {
+        if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+      }
+      if (eocd < 0) throw new Error('Format file ZIP tidak valid');
+
+      const totalEntries = dv.getUint16(eocd + 10, true);
+      const cdOffset = dv.getUint32(eocd + 16, true);
+      const extracted = [];
+      let ptr = cdOffset;
+
+      for (let idx = 0; idx < totalEntries && ptr + 46 <= u8.length; idx++) {
+        if (dv.getUint32(ptr, true) !== 0x02014b50) break;
+        const method = dv.getUint16(ptr + 10, true);
+        const compSize = dv.getUint32(ptr + 20, true);
+        const nameLen = dv.getUint16(ptr + 28, true);
+        const extraLen = dv.getUint16(ptr + 30, true);
+        const commentLen = dv.getUint16(ptr + 32, true);
+        const localOff = dv.getUint32(ptr + 42, true);
+
+        const fullName = dec.decode(u8.subarray(ptr + 46, ptr + 46 + nameLen));
+        ptr += 46 + nameLen + extraLen + commentLen;
+
+        if (!fullName || fullName.endsWith('/') || fullName.includes('__MACOSX/')) continue;
+        const baseName = fullName.split('/').pop();
+        if (!baseName || baseName.startsWith('.')) continue;
+
+        const extM = baseName.toLowerCase().match(/\.(png|jpe?g|webp|gif|bmp|avif)$/);
+        if (!extM) continue;
+
+        if (localOff + 30 > u8.length || dv.getUint32(localOff, true) !== 0x04034b50) continue;
+        const lNameLen = dv.getUint16(localOff + 26, true);
+        const lExtraLen = dv.getUint16(localOff + 28, true);
+        const dataStart = localOff + 30 + lNameLen + lExtraLen;
+        if (dataStart + compSize > u8.length) continue;
+
+        const compSlice = u8.subarray(dataStart, dataStart + compSize);
+        let rawBytes = null;
+        if (method === 0) {
+          rawBytes = compSlice;
+        } else if (method === 8) {
+          if (typeof DecompressionStream === 'undefined') {
+            throw new Error('Browser tidak mendukung ekstraksi ZIP terkompresi');
+          }
+          const ds = new DecompressionStream('deflate-raw');
+          const outBuf = await new Response(new Blob([compSlice]).stream().pipeThrough(ds)).arrayBuffer();
+          rawBytes = new Uint8Array(outBuf);
+        } else continue;
+
+        const ext = extM[1];
+        const mime = (ext === 'jpg' || ext === 'jpeg') ? 'image/jpeg' : `image/${ext}`;
+        extracted.push(new File([rawBytes], baseName, { type: mime }));
+      }
+      return extracted;
+    }
+
+    async function bulkUploadChapterIllus(fileList) {
+      const chapId = activeIllusModalChapId;
+      if (!chapId) return;
+      const rawList = Array.from(fileList || []).filter(Boolean);
+      const files = [];
+
+      for (const f of rawList) {
+        const isZip = f.name.toLowerCase().endsWith('.zip') || /zip/i.test(f.type || '');
+        if (isZip) {
+          try {
+            showToast('📦 Membuka file ZIP ilustrasi...');
+            const imgs = await extractImagesFromZipFile(f);
+            files.push(...imgs);
+          } catch (err) {
+            showToast('Gagal membuka ZIP: ' + err.message, true);
+          }
+        } else if ((f.type && f.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp|avif)$/i.test(f.name)) {
+          files.push(f);
+        }
+      }
+
+      if (!files.length) { showToast('Pilih file gambar portrait atau file .ZIP', true); return; }
+
+      files.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+      const assigned = {};
+      const unassigned = [];
+      for (const f of files) {
+        const low = f.name.toLowerCase();
+        const mNum = low.match(/(?:^|[^0-9])0?(20|1[0-9]|[1-9])(?:[^0-9]|$)/);
+        if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
+        else unassigned.push(f);
+      }
+      const order = ILLUS_SLOTS.map(s => s.id);
+      for (const f of unassigned) {
+        const freeSlot = order.find(s => !assigned[s] && !getChapterIllusObj(chapId, s)) || order.find(s => !assigned[s]);
+        if (freeSlot) assigned[freeSlot] = f;
+      }
+
+      const entries = Object.entries(assigned);
+      for (const [slot, f] of entries) {
+        await saveChapterIllus(chapId, slot, f, true);
+      }
+      renderIllusModalSlots();
+      renderLibraryList();
+      if (readingId === chapId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+      showToast(`🖼️ ${entries.length} ilustrasi portrait berhasil dipasang!`);
+    }
+
+    function parseIllusParagraph(rawPara) {
+      const s = String(rawPara || '').trim();
+      if (!s || s.length > 640 || /^[“"‘«「『]/.test(s)) return null;
+      const m = s.match(ILLUS_NUM_RX);
+      if (m) return { slot: m[1], caption: String(m[2] || '').trim() };
+      return null;
+    }
+
+    function scanTextIllusTriggers(content) {
+      const found = {};
+      const lines = String(content || '').split(/\n+/);
+      for (const raw of lines) {
+        const parsed = parseIllusParagraph(raw);
+        if (parsed && !found[parsed.slot]) found[parsed.slot] = parsed.caption || true;
+      }
+      return found;
+    }
+
+    function insertIllusTagInDraft() {
+      const ta = document.getElementById('draftTextarea');
+      if (!ta) return;
+      const txt = ta.value || '';
+      const existing = scanTextIllusTriggers(txt);
+      let nextSlot = '1';
+      for (const s of ILLUS_SLOTS) {
+        if (!existing[s.id]) { nextSlot = s.id; break; }
+      }
+      const tag = `\n[Ilustrasi ${nextSlot}: keterangan singkat adegan]\n`;
+      const start = ta.selectionStart || txt.length;
+      const end = ta.selectionEnd || start;
+      ta.value = txt.slice(0, start) + tag + txt.slice(end);
+      ta.focus();
+      const pos = start + tag.length;
+      ta.setSelectionRange(pos, pos);
+      updateDraftWords();
+      showToast(`🖼️ Penanda [Ilustrasi ${nextSlot}] disisipkan!`);
+    }
+
+    function toggleIllusSketchFilter() {
+      prefs.illusSketchFilter = !prefs.illusSketchFilter;
+      savePrefs();
+      renderIllusModalSlots();
+      applyReaderPrefsUI();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+      showToast(prefs.illusSketchFilter ? '🎨 Filter Sketsa Hitam-Putih: ON' : '🌈 Warna Asli Ilustrasi: ON');
+    }
+
+    function toggleIllusFitMode() {
+      prefs.illusFit = prefs.illusFit === 'cover' ? 'contain' : 'cover';
+      savePrefs();
+      renderIllusModalSlots();
+      applyReaderPrefsUI();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+      showToast(prefs.illusFit === 'cover' ? '📱 Tampilan Portrait: Penuh Layar' : '🖼️ Tampilan Portrait: Utuh');
+    }
+
+    function openIllusModal(chapId) {
+      const item = chapterList.find(x => x.id === chapId);
+      if (!item) return;
+      activeIllusModalChapId = chapId;
+      document.getElementById('illusModalSub').textContent = `${item.novel || 'Novel Saya'} · ${item.bab} — ${item.title}`;
+      document.getElementById('illusModalBackdrop').classList.remove('hidden');
+      renderIllusModalSlots();
+    }
+
+    function closeIllusModal() {
+      document.getElementById('illusModalBackdrop').classList.add('hidden');
+      activeIllusModalChapId = null;
+    }
+
+    function renderIllusModalSlots() {
+      const grid = document.getElementById('illusSlotsGrid');
+      const chapId = activeIllusModalChapId;
+      if (!grid || !chapId) return;
+      const item = chapterList.find(x => x.id === chapId);
+      const inText = item ? scanTextIllusTriggers(item.content) : {};
+      const sketchOn = Boolean(prefs.illusSketchFilter);
+      const isCover = prefs.illusFit === 'cover';
+
+      const btnFit = document.getElementById('btnToggleFitModal');
+      if (btnFit) btnFit.textContent = isCover ? '📱 Mode: Penuh Layar' : '🖼️ Mode: Utuh';
+      const btnSk = document.getElementById('btnToggleSketchModal');
+      if (btnSk) btnSk.textContent = sketchOn ? '🎨 Sketsa H&P: ON' : '🎨 Sketsa H&P: OFF';
+
+      grid.innerHTML = '';
+      ILLUS_SLOTS.forEach(sl => {
+        const obj = getChapterIllusObj(chapId, sl.id);
+        const hasTrig = Boolean(inText[sl.id]);
+        const card = document.createElement('div');
+        card.className = 'illus-slot-card' + (obj ? ' has-img' : '');
+        const badge = hasTrig ? '<span class="pill ok">&#9989; Ada di teks</span>' : '<span class="pill">Belum di teks</span>';
+        const capVal = obj ? (obj.caption || '') : '';
+        const textCapHint = typeof inText[sl.id] === 'string'
+          ? `<div style="font-size:0.69rem; color:var(--text-muted);">📝 Dari teks: <em>"${escapeHtml(inText[sl.id])}"</em></div>`
+          : '';
+        const safeCap = escapeHtml(capVal || (typeof inText[sl.id] === 'string' ? inText[sl.id] : sl.label)).replace(/'/g, '&#39;');
+
+        card.innerHTML = `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+            <strong style="font-size:0.82rem;">&#128444; ${escapeHtml(sl.label)}</strong>
+            ${badge}
+          </div>
+          <div class="illus-slot-thumb${sketchOn ? ' sketch-prev' : ''}" onclick="${obj ? `openIllusLightbox('${obj.url}', '${safeCap}')` : `this.nextElementSibling.querySelector('input').click()`}">
+            ${obj ? `<img src="${obj.url}" alt="${escapeHtml(sl.label)}" />` : `<span>Ketuk untuk unggah<br>${escapeHtml(sl.label)} (Portrait)</span>`}
+          </div>
+          <div class="btn-group" style="justify-content:space-between;">
+            <label class="illus-upload-label" style="padding:5px 10px; font-size:0.72rem;">
+              <span>${obj ? 'Ganti' : '+ Unggah'}</span>
+              <input type="file" accept="image/*" onchange="if(this.files&&this.files[0]){saveChapterIllus('${chapId}','${sl.id}',this.files[0]); this.value='';}" />
+            </label>
+            ${obj ? `<span style="font-size:0.69rem; color:var(--text-muted);">${obj.sizeKB} KB</span><button type="button" class="btn-mini danger" style="padding:4px 8px; font-size:0.71rem;" onclick="removeChapterIllus('${chapId}','${sl.id}')">Hapus</button>` : ''}
+          </div>
+          ${obj ? `<input type="text" value="${escapeHtml(capVal)}" placeholder="Keterangan opsional..." style="padding:6px 8px; font-size:0.74rem;" onchange="updateChapterIllusCaption('${chapId}','${sl.id}',this.value)" />` : ''}
+          ${textCapHint}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openIllusLightbox(url, caption = '') {
+      if (!url) return;
+      const lb = document.getElementById('illusLightbox');
+      const img = document.getElementById('illusLightboxImg');
+      const cap = document.getElementById('illusLightboxCap');
+      img.src = url;
+      img.style.filter = prefs.illusSketchFilter ? 'grayscale(1) contrast(1.12)' : 'none';
+      if (caption) {
+        cap.textContent = caption;
+        cap.classList.remove('hidden');
+      } else {
+        cap.classList.add('hidden');
+      }
+      lb.classList.remove('hidden');
+    }
+
+    function closeIllusLightbox() {
+      document.getElementById('illusLightbox').classList.add('hidden');
+    }
+
+    function buildPortraitIllusHtml(illusTrigger, chapId, pIdx, isSplash = false) {
+      const slot = illusTrigger.slot;
+      const obj = getChapterIllusObj(chapId, slot);
+      const slMeta = ILLUS_SLOTS.find(s => s.id === slot) || { roman: slot, label: `Ilustrasi ${slot}` };
+
+      if (!obj || !obj.url) {
+        return `<div class="illus-missing-box" data-pidx="${pIdx}" onclick="event.stopPropagation();openIllusModal('${chapId}')">&#128444; ${escapeHtml(slMeta.label)} belum diunggah — Ketuk untuk unggah</div>`;
+      }
+
+      const sketchCls = prefs.illusSketchFilter ? ' sketch-on' : '';
+      const captionText = String(illusTrigger.caption || '').trim() || String(obj.caption || '').trim();
+      const safeCap = escapeHtml(captionText || slMeta.label).replace(/'/g, '&#39;');
+      const capHtml = captionText ? `<div class="illus-caption">${escapeHtml(captionText)}</div>` : '';
+
+      const inner = `<div class="illus-portrait-frame" data-pidx="${pIdx}">` +
+        `<div class="illus-ribbon">&#10022; ILUSTRASI ${slMeta.roman} &#10022;</div>` +
+        `<div class="illus-img-matte${sketchCls}" onclick="event.stopPropagation();openIllusLightbox('${obj.url}','${safeCap}')">` +
+          `<img class="illus-img-clickable" src="${obj.url}" alt="${escapeHtml(slMeta.label)}" loading="eager" />` +
+        `</div>` +
+        capHtml +
+      `</div>`;
+
+      if (isSplash) {
+        const fitCls = prefs.illusFit === 'cover' ? ' fit-cover' : '';
+        return `<div class="book-splash-page splash-illus${fitCls}">${inner}</div>`;
+      }
+      return inner;
     }
 
     // =========================================================
@@ -1676,6 +2546,7 @@
       if (!item) return;
       if (!confirm(`Hapus "${item.novel} · ${item.bab}"?`)) return;
       chapterList = chapterList.filter(x => x.id !== id);
+      purgeChapterIllus(id);
       saveStorage();
       renderLibraryList();
       showToast('Bab dihapus');
@@ -1684,6 +2555,7 @@
     function clearAllChapters() {
       if (!chapterList.length) return;
       if (!confirm(`Hapus semua ${chapterList.length} bab tersimpan?`)) return;
+      chapterList.forEach(c => purgeChapterIllus(c.id));
       chapterList = [];
       saveStorage();
       renderLibraryList();
@@ -1928,6 +2800,7 @@
           <div class="btn-group">
             <button type="button" class="btn-mini primary" onclick="${closePre}openReader('${item.id}', true)">&#128214; Baca</button>
             <button type="button" class="btn-mini primary-solid" onclick="${closePre}openReader('${item.id}', false)">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
+            <button type="button" class="btn-mini accent" onclick="${closePre}openIllusModal('${item.id}')">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/20)</button>
             <button type="button" class="btn-mini info" onclick="${closePre}editChapterItem('${item.id}')">Edit</button>
             <button type="button" class="btn-mini danger" onclick="${closePre}deleteChapterItem('${item.id}')">&times;</button>
           </div>
@@ -2025,6 +2898,7 @@
         block.className = 'ep-group-block';
         const rowsHtml = g.items.map(item => {
           const pct = Math.round((item.scrollRatio || 0) * 100);
+          const icnt = getChapterIllusCount(item.id);
           return `
             <div class="chap-simple-row" onclick="openChapterActionModal('${item.id}')">
               <div class="chap-simple-left">
@@ -2032,6 +2906,7 @@
                 <span class="chap-simple-title">${escapeHtml(item.title)}</span>
               </div>
               <div class="chap-simple-right">
+                ${icnt > 0 ? `<span class="pill warn">&#128444; ${icnt}</span>` : ''}
                 ${pct > 0 ? `<span class="pill ok">${pct}%</span>` : ''}
                 <span class="chap-simple-arrow">&#8250;</span>
               </div>
@@ -2223,7 +3098,17 @@
 
       let alt = 0;
       const isChat = prefs.readMode === 'chat';
+      const pagMode = isPaginatedMode();
       paras.forEach((raw, idx) => {
+        const illusMatch = parseIllusParagraph(raw);
+        if (illusMatch) {
+          const hasImg = Boolean(getChapterIllusObj(item.id, illusMatch.slot));
+          blocks.push({
+            html: buildPortraitIllusHtml(illusMatch, item.id, idx, pagMode && hasImg),
+            standalone: Boolean(pagMode && hasImg)
+          });
+          return;
+        }
         if (/^(\*{3,}|-{3,}|—{2,}|~{3,}|✦.*)$/.test(raw)) {
           blocks.push(`<p class="scene-break" data-pidx="${idx}">&#10022; &#10022; &#10022;</p>`);
           return;
@@ -2266,6 +3151,15 @@
       document.querySelectorAll('[data-para]').forEach(b => b.classList.toggle('active', b.dataset.para === prefs.paraStyle));
 
       document.getElementById('rFontSizeLbl').textContent = `${prefs.fontSizePx}px`;
+      const bCon = document.getElementById('btnRFitContain');
+      const bCov = document.getElementById('btnRFitCover');
+      const bSk = document.getElementById('btnRSketchFilter');
+      if (bCon) bCon.classList.toggle('active', prefs.illusFit !== 'cover');
+      if (bCov) bCov.classList.toggle('active', prefs.illusFit === 'cover');
+      if (bSk) {
+        bSk.classList.toggle('active', Boolean(prefs.illusSketchFilter));
+        bSk.innerHTML = `&#127912; Sketsa H&amp;P: ${prefs.illusSketchFilter ? 'ON' : 'OFF'}`;
+      }
       syncDialogUI();
 
       const art = document.getElementById('readerArticle');
@@ -2305,7 +3199,7 @@
         bookStage.classList.add('hidden');
         scrollBox.classList.remove('hidden');
         const art = document.getElementById('readerArticle');
-        art.innerHTML = blocks.join('');
+        art.innerHTML = blocks.map(b => (typeof b === 'string' ? b : b.html)).join('');
         requestAnimationFrame(() => {
           const maxScroll = Math.max(1, scrollBox.scrollHeight - scrollBox.clientHeight);
           scrollBox.scrollTop = Math.round(prevRatio * maxScroll);
@@ -2339,7 +3233,18 @@
       bookPages = [];
       let curHtml = [];
 
-      for (const blk of blocks) {
+      for (const rawBlk of blocks) {
+        const isStandalone = (rawBlk && typeof rawBlk === 'object' && rawBlk.standalone);
+        const blk = (typeof rawBlk === 'string') ? rawBlk : rawBlk.html;
+        if (isStandalone) {
+          if (curHtml.length) {
+            bookPages.push(curHtml.join(''));
+            curHtml = [];
+            meas.innerHTML = '';
+          }
+          bookPages.push(blk);
+          continue;
+        }
         const tmp = document.createElement('div');
         tmp.innerHTML = blk;
         const node = tmp.firstElementChild;
@@ -2674,6 +3579,7 @@
       renderLibraryList();
       renderFavoriteQuotes();
       initReaderInteractions();
+      loadAllChapterIllustrations();
     })();
   </script>
 </body>
