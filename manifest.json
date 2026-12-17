@@ -1,7 +1,7 @@
 {
-  "name": "Novel Reader v2.0 — Pembaca Novel Digital",
+  "name": "Novel Reader v2.1 — Pembaca Novel Digital",
   "short_name": "Novel Reader",
-  "description": "Novel Reader v2.0: Pembaca novel digital umum dengan 10 ilustrasi portrait per adegan (+ Auto-Sebar & ZIP), ringan, dan 100% offline.",
+  "description": "Novel Reader v2.1: 10 ilustrasi portrait per adegan (+ Auto-Sebar & ZIP), fix konsistensi warna dialog, dan opsi Gemini API Key untuk akurasi deteksi pembicara.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
