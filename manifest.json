@@ -1,7 +1,7 @@
 {
-  "name": "Novel Reader — Pembaca Novel Digital",
+  "name": "Novel Reader v2.0 — Pembaca Novel Digital",
   "short_name": "Novel Reader",
-  "description": "Novel Reader v1.1: Pembaca novel digital umum dengan dukungan ilustrasi portrait (hingga 20 gambar/bab + ZIP), ringan, dan 100% offline.",
+  "description": "Novel Reader v2.0: Pembaca novel digital umum dengan 10 ilustrasi portrait per adegan (+ Auto-Sebar & ZIP), ringan, dan 100% offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",

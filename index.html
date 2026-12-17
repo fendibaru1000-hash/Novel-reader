@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f5f7fa" id="metaThemeColor" />
-  <meta name="description" content="Novel Reader v1.1 — Pembaca novel digital umum dengan ilustrasi portrait (hingga 20 gambar/bab + ZIP), ringan, fokus membaca, dan 100% offline." />
+  <meta name="description" content="Novel Reader v2.0 — Pembaca novel digital umum dengan 10 ilustrasi portrait per adegan (+ Auto-Sebar & ZIP), ringan, fokus membaca, dan 100% offline." />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
   <link rel="apple-touch-icon" href="icon-192.png" />
-  <title>Novel Reader — Pembaca Novel Digital</title>
+  <title>Novel Reader v2.0 — Pembaca Novel Digital (10 Ilustrasi/Bab)</title>
   <style>
     /* ===================================================== */
     /* NOVEL READER v1.0 — 2 FRESH LITERARY THEMES           */
@@ -945,7 +945,7 @@
     footer { text-align: center; margin-top: 22px; font-size: 0.74rem; color: var(--text-muted); }
 
     /* ===================================================== */
-    /* NOVEL READER v1.1 — PORTRAIT ILLUSTRATION SYSTEM      */
+    /* NOVEL READER v2.0 — 10-SCENE PORTRAIT ILLUSTRATION    */
     /* ===================================================== */
     .book-page-pane:has(.splash-illus) {
       padding: 8px 8px 30px 8px;
@@ -1186,6 +1186,22 @@
     }
     .illus-slot-thumb.sketch-prev img { filter: grayscale(1) contrast(1.12); }
 
+    .illus-slot-card.has-tag {
+      box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.25);
+    }
+    .illus-auto-note {
+      font-size: 0.67rem;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .illus-portrait-frame {
+      animation: illusFadeIn 0.35s ease;
+    }
+    @keyframes illusFadeIn {
+      from { opacity: 0.35; transform: translateY(4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
     /* Fullscreen Zoom Lightbox */
     .illus-lightbox-backdrop {
       position: fixed;
@@ -1251,7 +1267,7 @@
           </svg>
         </div>
         <div class="brand-text">
-          <h1>Novel Reader <span class="ver-tag">v1.1</span></h1>
+          <h1>Novel Reader <span class="ver-tag">v2.0</span></h1>
           <span class="tagline-text">Pembaca Novel Digital — Ringan, Fokus &amp; Nyaman untuk Semua Judul</span>
         </div>
       </div>
@@ -1286,13 +1302,14 @@
             <button type="button" class="btn-mini purple" onclick="tidyDraft()">Rapikan</button>
             <button type="button" class="btn-mini purple" onclick="splitEditorDialogues()">&#9986; Pisah Dialog</button>
             <button type="button" class="btn-mini accent" onclick="insertIllusTagInDraft()" title="Sisipkan penanda Ilustrasi Portrait di posisi kursor">&#128444; + Ilustrasi</button>
+            <button type="button" class="btn-mini accent" onclick="autoInsert10SceneTagsInDraft()" title="Sisipkan 10 tag [Ilustrasi 1–10] otomatis merata per adegan">&#10024; Auto 10 Tag</button>
             <button type="button" class="btn-mini hidden" id="btnUndoDraftFmt" onclick="undoDraftFormat()">&#8617; Undo</button>
             <button type="button" class="btn-mini accent" onclick="loadSampleStory()">Contoh</button>
             <button type="button" class="btn-mini danger" onclick="clearDraft()">Kosongkan</button>
           </div>
         </div>
 
-        <textarea id="draftTextarea" class="paste-editor" placeholder="Tempel isi bab novelmu di sini...&#10;&#10;Tips Ilustrasi Portrait: sisipkan penanda [Ilustrasi 1: keterangan] s/d [Ilustrasi 20: ...] di posisi yang diinginkan, lalu unggah gambarnya di tombol Ilustrasi." oninput="updateDraftWords()"></textarea>
+        <textarea id="draftTextarea" class="paste-editor" placeholder="Tempel isi bab novelmu di sini...&#10;&#10;Tips 10 Ilustrasi per Adegan: tulis penanda [Ilustrasi 1: keterangan] s/d [Ilustrasi 10: ...] di setiap adegan (atau klik Auto 10 Tag), lalu unggah gambarnya di tombol Ilustrasi." oninput="updateDraftWords()"></textarea>
 
         <div style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <span style="font-size:0.75rem; color:var(--text-muted);">Atau muat dari file <strong>.txt / .md</strong>:</span>
@@ -1437,7 +1454,7 @@
     </section>
 
     <footer>
-      <strong>Novel Reader v1.1</strong> &bull; Pembaca Novel Digital Umum + Ilustrasi Portrait &bull; 100% Offline
+      <strong>Novel Reader v2.0</strong> &bull; Pembaca Novel Digital Umum &bull; 10 Ilustrasi Portrait per Adegan &bull; 100% Offline
     </footer>
   </div>
 
@@ -1456,12 +1473,12 @@
   </div>
 
 
-  <!-- MODAL KELOLA 20 ILUSTRASI PORTRAIT (NOVEL READER v1.1) -->
+  <!-- MODAL KELOLA 10 ILUSTRASI ADEGAN (NOVEL READER v2.0) -->
   <div class="modal-backdrop hidden" id="illusModalBackdrop" onclick="if(event.target===this)closeIllusModal()">
     <div class="modal-box" style="max-width:700px;">
       <div class="card-head" style="margin-bottom:10px;">
         <div>
-          <div class="card-title" style="font-size:1rem;">&#128444; Ilustrasi Portrait Bab (1–20)</div>
+          <div class="card-title" style="font-size:1rem;">&#128444; 10 Ilustrasi Adegan Bab (1–10)</div>
           <div id="illusModalSub" style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Novel · Bab</div>
         </div>
         <button type="button" class="btn-mini danger" onclick="closeIllusModal()">&#10005; Tutup</button>
@@ -1470,16 +1487,17 @@
       <div class="modal-section" style="padding:11px 12px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
           <label class="illus-upload-label">
-            <span>&#10133; Upload Gambar / File ZIP (1–20)</span>
+            <span>&#10133; Upload Gambar / File ZIP (1–10)</span>
             <input type="file" accept="image/*,.zip,application/zip,application/x-zip-compressed" multiple onchange="if(this.files&&this.files.length){bulkUploadChapterIllus(this.files); this.value='';}" />
           </label>
           <div class="btn-group">
             <button type="button" class="btn-mini info" id="btnToggleFitModal" onclick="toggleIllusFitMode()">&#128444; Mode: Utuh</button>
+            <button type="button" class="btn-mini primary" id="btnToggleAutoPlaceModal" onclick="toggleIllusAutoPlaceMode()" title="Otomatis sebar gambar ke 10 adegan jika naskah belum punya tag">&#10024; Auto-Sebar: ON</button>
             <button type="button" class="btn-mini purple" id="btnToggleSketchModal" onclick="toggleIllusSketchFilter()">&#127912; Sketsa H&amp;P: OFF</button>
           </div>
         </div>
         <div style="font-size:0.72rem; color:var(--text-muted); margin-top:8px; line-height:1.45;">
-          Dioptimalkan untuk gambar <strong>Portrait (9:16 / 2:3 / 3:4)</strong>. Upload sekaligus atau pakai file <strong>.ZIP</strong> — nama file berisi angka <code>1–20</code> otomatis masuk ke slot <strong>Ilustrasi 1–20</strong>. Penanda di teks: <code>[Ilustrasi 1: keterangan]</code>.
+          Optimal untuk <strong>10 gambar Portrait (9:16 / 2:3 / 3:4)</strong> per bab. Upload sekaligus atau file <strong>.ZIP</strong> (angka <code>1–10</code> pada nama file otomatis mengisi slot). Penanda di teks: <code>[Ilustrasi 1: keterangan]</code> s/d <code>[Ilustrasi 10: keterangan]</code> (atau aktifkan <strong>Auto-Sebar</strong> agar gambar tetap masuk per adegan).<div id="illusSyncSummary" style="margin-top:6px; font-weight:700; color:var(--primary);"></div>
         </div>
       </div>
 
@@ -1592,6 +1610,7 @@
             <div class="r-pill-row">
               <button type="button" class="r-btn" id="btnRFitContain" onclick="setRPref('illusFit','contain')">&#128444; Utuh (Portrait)</button>
               <button type="button" class="r-btn" id="btnRFitCover" onclick="setRPref('illusFit','cover')">&#128241; Penuh Layar</button>
+              <button type="button" class="r-btn" id="btnRAutoPlace" onclick="toggleIllusAutoPlaceMode()">&#10024; Auto-Sebar: ON</button>
               <button type="button" class="r-btn" id="btnRSketchFilter" onclick="toggleIllusSketchFilter()">&#127912; Sketsa H&amp;P: OFF</button>
               <button type="button" class="r-btn" onclick="hideRSettings(); if(readingId) openIllusModal(readingId);">&#10133; Kelola</button>
             </div>
@@ -1686,7 +1705,8 @@
       dlgShowSpeakerTag: true,
       dlgAutoSplitRead: true,
       illusFit: 'contain',        // 'contain' | 'cover'
-      illusSketchFilter: false
+      illusSketchFilter: false,
+      illusAutoPlace: true
     };
 
     const FONT_FAMILIES = {
@@ -1806,38 +1826,32 @@
 
 
     // =========================================================
-    // NOVEL READER v1.1: PORTRAIT ILLUSTRATION ENGINE (1-20 + ZIP)
+    // NOVEL READER v2.0: 10-SCENE PORTRAIT ILLUSTRATION ENGINE (+ AUTO-SEBAR & ZIP)
     // =========================================================
-    const ILLUS_DB_NAME = 'NovelReader_Illus_v1';
+    const ILLUS_DB_NAME = 'NovelReader_Illus_v1'; // kept compatible with v1.1 stored images
     const ILLUS_DB_STORE = 'illustrations';
+    const MAX_ILLUS_SLOTS = 10;
     let illusDbPromise = null;
     const chapterIllusMap = {}; // chapId -> { '1': { name, sizeKB, caption, url }, ... }
     let activeIllusModalChapId = null;
 
     const ILLUS_SLOTS = [
-      { id: '1',  roman: 'I',     label: 'Ilustrasi 1' },
-      { id: '2',  roman: 'II',    label: 'Ilustrasi 2' },
-      { id: '3',  roman: 'III',   label: 'Ilustrasi 3' },
-      { id: '4',  roman: 'IV',    label: 'Ilustrasi 4' },
-      { id: '5',  roman: 'V',     label: 'Ilustrasi 5' },
-      { id: '6',  roman: 'VI',    label: 'Ilustrasi 6' },
-      { id: '7',  roman: 'VII',   label: 'Ilustrasi 7' },
-      { id: '8',  roman: 'VIII',  label: 'Ilustrasi 8' },
-      { id: '9',  roman: 'IX',    label: 'Ilustrasi 9' },
-      { id: '10', roman: 'X',     label: 'Ilustrasi 10' },
-      { id: '11', roman: 'XI',    label: 'Ilustrasi 11' },
-      { id: '12', roman: 'XII',   label: 'Ilustrasi 12' },
-      { id: '13', roman: 'XIII',  label: 'Ilustrasi 13' },
-      { id: '14', roman: 'XIV',   label: 'Ilustrasi 14' },
-      { id: '15', roman: 'XV',    label: 'Ilustrasi 15' },
-      { id: '16', roman: 'XVI',   label: 'Ilustrasi 16' },
-      { id: '17', roman: 'XVII',  label: 'Ilustrasi 17' },
-      { id: '18', roman: 'XVIII', label: 'Ilustrasi 18' },
-      { id: '19', roman: 'XIX',   label: 'Ilustrasi 19' },
-      { id: '20', roman: 'XX',    label: 'Ilustrasi 20' }
+      { id: '1',  roman: 'I',    label: 'Ilustrasi 1',  sceneHint: 'Pembuka / Setting Awal' },
+      { id: '2',  roman: 'II',   label: 'Ilustrasi 2',  sceneHint: 'Pengenalan Tokoh / Suasana' },
+      { id: '3',  roman: 'III',  label: 'Ilustrasi 3',  sceneHint: 'Interaksi / Pemicu Masalah' },
+      { id: '4',  roman: 'IV',   label: 'Ilustrasi 4',  sceneHint: 'Transisi / Perjalanan' },
+      { id: '5',  roman: 'V',    label: 'Ilustrasi 5',  sceneHint: 'Titik Tengah / Petunjuk' },
+      { id: '6',  roman: 'VI',   label: 'Ilustrasi 6',  sceneHint: 'Ketegangan Meningkat' },
+      { id: '7',  roman: 'VII',  label: 'Ilustrasi 7',  sceneHint: 'Pra-Klimaks / Persiapan' },
+      { id: '8',  roman: 'VIII', label: 'Ilustrasi 8',  sceneHint: 'Klimaks / Konfrontasi' },
+      { id: '9',  roman: 'IX',   label: 'Ilustrasi 9',  sceneHint: 'Resolusi / Momen Emosional' },
+      { id: '10', roman: 'X',    label: 'Ilustrasi 10', sceneHint: 'Penutup / Gantungan Bab' }
     ];
 
-    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*(20|1[0-9]|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
+    // Primary unbracketed/bracketed: [Ilustrasi 1: caption] s/d [Ilustrasi 10: caption]
+    const ILLUS_NUM_RX = /^(?:[\[\【]\s*)?ilustrasi\s*0*(10|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?(?:\s*[\]\】])?$/i;
+    // Bracket-only aliases so narration like "Adegan 1 dimulai" is never misparsed
+    const ILLUS_ALIAS_RX = /^[\[\【]\s*(?:adegan|gambar|scene|ilust)\s*0*(10|[1-9])(?:\s*[:\-—–]\s*([^\]\】]{1,600}))?\s*[\]\】]$/i;
 
     function openIllusDB() {
       if (illusDbPromise) return illusDbPromise;
@@ -2141,7 +2155,7 @@
       const unassigned = [];
       for (const f of files) {
         const low = f.name.toLowerCase();
-        const mNum = low.match(/(?:^|[^0-9])0?(20|1[0-9]|[1-9])(?:[^0-9]|$)/);
+        const mNum = low.match(/(?:^|[^0-9])0*(10|[1-9])(?:[^0-9]|$)/);
         if (mNum && !assigned[mNum[1]]) assigned[mNum[1]] = f;
         else unassigned.push(f);
       }
@@ -2160,14 +2174,21 @@
       if (readingId === chapId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
         renderActiveReadingStage(true);
       }
-      showToast(`🖼️ ${entries.length} ilustrasi portrait berhasil dipasang!`);
+      const skippedCnt = Math.max(0, files.length - entries.length);
+      showToast(skippedCnt > 0 ? `🖼️ ${entries.length} gambar dipasang (maks. 10 slot/bab, ${skippedCnt} dilewati)` : `🖼️ ${entries.length} ilustrasi portrait berhasil dipasang!`);
     }
 
     function parseIllusParagraph(rawPara) {
-      const s = String(rawPara || '').trim();
+      // Strip invisible chars and optional markdown bold/italic wrappers around tag line
+      const s = String(rawPara || '')
+        .replace(/[\u200B-\u200F\uFEFF]/g, '')
+        .trim()
+        .replace(/^(?:\*{1,2}|_{1,2})(?=\s*[\[\【]?\s*(?:ilustrasi|adegan|gambar|scene|ilust)\b)/i, '')
+        .replace(/(?:\*{1,2}|_{1,2})$/, '')
+        .trim();
       if (!s || s.length > 640 || /^[“"‘«「『]/.test(s)) return null;
-      const m = s.match(ILLUS_NUM_RX);
-      if (m) return { slot: m[1], caption: String(m[2] || '').trim() };
+      const m = s.match(ILLUS_NUM_RX) || s.match(ILLUS_ALIAS_RX);
+      if (m) return { slot: String(parseInt(m[1], 10)), caption: String(m[2] || '').trim() };
       return null;
     }
 
@@ -2181,16 +2202,66 @@
       return found;
     }
 
+    function isSceneBreakLine(raw) {
+      return /^(\*{3,}|-{3,}|—{2,}|~{3,}|✦.*)$/.test(String(raw || '').trim());
+    }
+
+    // Compute automatic paragraph positions for uploaded slots lacking explicit tags
+    function computeAutoIllusPlacements(paras, chapId, explicitSlotsSet) {
+      const placementMap = {}; // paraIndex -> [ { slot, caption, isAuto: true }, ... ]
+      if (!prefs.illusAutoPlace || !chapId || !paras.length) return placementMap;
+      const missingSlots = ILLUS_SLOTS
+        .map(s => s.id)
+        .filter(slotId => !explicitSlotsSet.has(slotId) && Boolean(getChapterIllusObj(chapId, slotId)));
+      if (!missingSlots.length) return placementMap;
+
+      const breakIndices = [];
+      paras.forEach((p, idx) => {
+        if (isSceneBreakLine(p)) breakIndices.push(idx);
+      });
+
+      const usedTargets = new Set();
+      missingSlots.forEach(slotId => {
+        const slotIdx = Math.max(0, parseInt(slotId, 10) - 1); // 0..9
+        let targetIdx;
+        if (paras.length <= 1) {
+          targetIdx = 0;
+        } else if (slotIdx === 0) {
+          targetIdx = 0;
+        } else if (slotIdx === MAX_ILLUS_SLOTS - 1) {
+          targetIdx = paras.length - 1;
+        } else {
+          const ratio = slotIdx / (MAX_ILLUS_SLOTS - 1);
+          targetIdx = Math.round(ratio * (paras.length - 1));
+          // Snap to nearby scene break (* * *) within ±3 paragraphs if unused
+          const nearBreak = breakIndices.find(bi => Math.abs(bi - targetIdx) <= 3 && !usedTargets.has(bi));
+          if (nearBreak !== undefined) targetIdx = nearBreak;
+        }
+        // Avoid colliding on exact same paragraph when enough paragraphs exist
+        while (usedTargets.has(targetIdx) && targetIdx < paras.length - 1) targetIdx++;
+        usedTargets.add(targetIdx);
+
+        if (!placementMap[targetIdx]) placementMap[targetIdx] = [];
+        placementMap[targetIdx].push({ slot: slotId, caption: '', isAuto: true });
+      });
+      return placementMap;
+    }
+
     function insertIllusTagInDraft() {
       const ta = document.getElementById('draftTextarea');
       if (!ta) return;
       const txt = ta.value || '';
       const existing = scanTextIllusTriggers(txt);
-      let nextSlot = '1';
+      let nextSlot = null;
       for (const s of ILLUS_SLOTS) {
         if (!existing[s.id]) { nextSlot = s.id; break; }
       }
-      const tag = `\n[Ilustrasi ${nextSlot}: keterangan singkat adegan]\n`;
+      if (!nextSlot) {
+        showToast('Semua 10 slot [Ilustrasi 1–10] sudah ada di naskah!', true);
+        return;
+      }
+      const meta = ILLUS_SLOTS.find(s => s.id === nextSlot);
+      const tag = `\n[Ilustrasi ${nextSlot}: ${meta ? meta.sceneHint : 'keterangan adegan'}]\n`;
       const start = ta.selectionStart || txt.length;
       const end = ta.selectionEnd || start;
       ta.value = txt.slice(0, start) + tag + txt.slice(end);
@@ -2199,6 +2270,96 @@
       ta.setSelectionRange(pos, pos);
       updateDraftWords();
       showToast(`🖼️ Penanda [Ilustrasi ${nextSlot}] disisipkan!`);
+    }
+
+    // One-tap: distribute missing [Ilustrasi 1–10] tags cleanly per scene across the draft!
+    function autoInsert10SceneTagsInDraft() {
+      const ta = document.getElementById('draftTextarea');
+      if (!ta) return;
+      const raw = (ta.value || '').trim();
+      if (!raw) {
+        showToast('Tempel naskah bab dulu sebelum klik Auto 10 Tag!', true);
+        ta.focus();
+        return;
+      }
+      let paras = raw.split(/\n\s*\n+/).map(p => p.trim()).filter(Boolean);
+      let sep = '\n\n';
+      if (paras.length < 10) {
+        const singleLineParas = raw.split(/\n+/).map(p => p.trim()).filter(Boolean);
+        if (singleLineParas.length > paras.length) {
+          paras = singleLineParas;
+          sep = '\n\n';
+        }
+      }
+      if (paras.length < 3) {
+        showToast('Naskah terlalu pendek untuk dibagi menjadi 10 adegan', true);
+        return;
+      }
+      const existing = scanTextIllusTriggers(raw);
+      const missingSlots = ILLUS_SLOTS.filter(s => !existing[s.id]);
+      if (!missingSlots.length) {
+        showToast('Semua 10 tag [Ilustrasi 1–10] sudah terpasang di naskah!');
+        return;
+      }
+
+      draftUndoBackup = ta.value;
+      document.getElementById('btnUndoDraftFmt').classList.remove('hidden');
+
+      const breakIndices = [];
+      paras.forEach((p, idx) => {
+        if (isSceneBreakLine(p)) breakIndices.push(idx);
+      });
+
+      const insertBefore = {}; // paraIdx -> [tag strings]
+      const insertAfterLast = [];
+      const usedTargets = new Set();
+
+      missingSlots.forEach(sl => {
+        const slotIdx = parseInt(sl.id, 10) - 1;
+        const tagLine = `[Ilustrasi ${sl.id}: ${sl.sceneHint}]`;
+        if (slotIdx === 0) {
+          if (!insertBefore[0]) insertBefore[0] = [];
+          insertBefore[0].push(tagLine);
+          usedTargets.add(0);
+          return;
+        }
+        if (slotIdx === MAX_ILLUS_SLOTS - 1) {
+          insertAfterLast.push(tagLine);
+          return;
+        }
+        let targetIdx = Math.round((slotIdx / (MAX_ILLUS_SLOTS - 1)) * (paras.length - 1));
+        const nearBreak = breakIndices.find(bi => Math.abs(bi - targetIdx) <= 3 && !usedTargets.has(bi + 1));
+        if (nearBreak !== undefined && nearBreak + 1 < paras.length) {
+          targetIdx = nearBreak + 1;
+        }
+        while (usedTargets.has(targetIdx) && targetIdx < paras.length - 1) targetIdx++;
+        if (targetIdx === 0 && paras.length > 1) targetIdx = 1;
+        usedTargets.add(targetIdx);
+        if (!insertBefore[targetIdx]) insertBefore[targetIdx] = [];
+        insertBefore[targetIdx].push(tagLine);
+      });
+
+      const out = [];
+      paras.forEach((p, idx) => {
+        if (insertBefore[idx]) insertBefore[idx].forEach(t => out.push(t));
+        out.push(p);
+      });
+      insertAfterLast.forEach(t => out.push(t));
+
+      ta.value = out.join('\n\n');
+      updateDraftWords();
+      showToast(`✨ ${missingSlots.length} tag ilustrasi disisipkan per adegan! (Bisa di-Undo)`);
+    }
+
+    function toggleIllusAutoPlaceMode() {
+      prefs.illusAutoPlace = !(prefs.illusAutoPlace !== false);
+      savePrefs();
+      renderIllusModalSlots();
+      applyReaderPrefsUI();
+      if (readingId && !document.getElementById('readerOverlay').classList.contains('hidden')) {
+        renderActiveReadingStage(true);
+      }
+      showToast(prefs.illusAutoPlace ? '✨ Auto-Sebar Adegan: ON (gambar tanpa tag dibagi otomatis)' : 'Auto-Sebar Adegan: OFF (hanya tampil sesuai tag [Ilustrasi N])');
     }
 
     function toggleIllusSketchFilter() {
@@ -2248,21 +2409,36 @@
 
       const btnFit = document.getElementById('btnToggleFitModal');
       if (btnFit) btnFit.textContent = isCover ? '📱 Mode: Penuh Layar' : '🖼️ Mode: Utuh';
+      const autoOn = prefs.illusAutoPlace !== false;
+      const btnAuto = document.getElementById('btnToggleAutoPlaceModal');
+      if (btnAuto) {
+        btnAuto.textContent = autoOn ? '✨ Auto-Sebar: ON' : '✨ Auto-Sebar: OFF';
+        btnAuto.className = 'btn-mini ' + (autoOn ? 'primary' : 'info');
+      }
       const btnSk = document.getElementById('btnToggleSketchModal');
       if (btnSk) btnSk.textContent = sketchOn ? '🎨 Sketsa H&P: ON' : '🎨 Sketsa H&P: OFF';
+
+      const totalTags = ILLUS_SLOTS.filter(s => Boolean(inText[s.id])).length;
+      const totalImgs = ILLUS_SLOTS.filter(s => Boolean(getChapterIllusObj(chapId, s.id))).length;
+      const sumEl = document.getElementById('illusSyncSummary');
+      if (sumEl) {
+        sumEl.textContent = `📊 Sinkronisasi Bab: ${totalTags}/10 tag di naskah · ${totalImgs}/10 gambar terpasang`;
+      }
 
       grid.innerHTML = '';
       ILLUS_SLOTS.forEach(sl => {
         const obj = getChapterIllusObj(chapId, sl.id);
         const hasTrig = Boolean(inText[sl.id]);
         const card = document.createElement('div');
-        card.className = 'illus-slot-card' + (obj ? ' has-img' : '');
-        const badge = hasTrig ? '<span class="pill ok">&#9989; Ada di teks</span>' : '<span class="pill">Belum di teks</span>';
+        card.className = 'illus-slot-card' + (obj ? ' has-img' : '') + (hasTrig ? ' has-tag' : '');
+        const badge = hasTrig
+          ? '<span class="pill ok">&#9989; Di teks</span>'
+          : (obj && autoOn ? '<span class="pill info">&#10024; Auto-Adegan</span>' : '<span class="pill">Belum di teks</span>');
         const capVal = obj ? (obj.caption || '') : '';
         const textCapHint = typeof inText[sl.id] === 'string'
           ? `<div style="font-size:0.69rem; color:var(--text-muted);">📝 Dari teks: <em>"${escapeHtml(inText[sl.id])}"</em></div>`
-          : '';
-        const safeCap = escapeHtml(capVal || (typeof inText[sl.id] === 'string' ? inText[sl.id] : sl.label)).replace(/'/g, '&#39;');
+          : (obj && autoOn ? `<div class="illus-auto-note">✨ Masuk otomatis di posisi: ${escapeHtml(sl.sceneHint || 'Adegan')}</div>` : `<div style="font-size:0.68rem; color:var(--text-muted);">${escapeHtml(sl.sceneHint || '')}</div>`);
+        const safeCap = escapeHtml((capVal || (typeof inText[sl.id] === 'string' ? inText[sl.id] : sl.label)).replace(/[\r\n]+/g, ' ')).replace(/'/g, '&#39;');
 
         card.innerHTML = `
           <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
@@ -2317,7 +2493,7 @@
 
       const sketchCls = prefs.illusSketchFilter ? ' sketch-on' : '';
       const captionText = String(illusTrigger.caption || '').trim() || String(obj.caption || '').trim();
-      const safeCap = escapeHtml(captionText || slMeta.label).replace(/'/g, '&#39;');
+      const safeCap = escapeHtml((captionText || slMeta.label).replace(/[\r\n]+/g, ' ')).replace(/'/g, '&#39;');
       const capHtml = captionText ? `<div class="illus-caption">${escapeHtml(captionText)}</div>` : '';
 
       const inner = `<div class="illus-portrait-frame" data-pidx="${pIdx}">` +
@@ -2439,12 +2615,15 @@
       document.getElementById('inputBab').value = 'Bab 1';
       document.getElementById('inputJudul').value = 'Kereta Terakhir Menuju Utara';
       document.getElementById('draftTextarea').value = [
+        '[Ilustrasi 1: Peron tua Stasiun Pelabuhan di bawah langit senja jingga]',
         'Angin laut berembus pelan melewati peron tua Stasiun Pelabuhan. Lampu-lampu kuning mulai menyala satu per satu saat langit berubah jingga.',
         '“Kau yakin tidak ingin menunggu sampai besok pagi, Raka?” tanya Elena sambil merapatkan mantel cokelatnya.',
         '“Jika aku menunggu besok, surat ini tidak akan pernah sampai tepat waktu,” jawab Raka dengan suara tenang, matanya menatap rel yang memanjang ke utara.',
+        '[Ilustrasi 2: Elena menyerahkan kompas kuningan tua kepada Raka]',
         'Elena menghela napas kecil, lalu menyerahkan sebuah kompas kuningan yang sudah sedikit kusam di bagian tepinya.',
         '“Bawa ini. Setidaknya kalau kabut turun di lembah, kau tidak akan kehilangan arah,” ucap Elena pelan.',
-        'Raka tersenyum tipis dan menyimpan kompas itu di saku dadanya. Peluit kereta berbunyi panjang dari kejauhan, menandai perjalanan baru yang tak lagi bisa ditunda.'
+        'Raka tersenyum tipis dan menyimpan kompas itu di saku dadanya. Peluit kereta berbunyi panjang dari kejauhan, menandai perjalanan baru yang tak lagi bisa ditunda.',
+        '[Ilustrasi 3: Raka melangkah naik ke gerbong kereta terakhir menuju utara]'
       ].join('\n\n');
       updateDraftWords();
       showToast('Contoh naskah dimuat — klik Simpan untuk mencobanya!');
@@ -2800,7 +2979,7 @@
           <div class="btn-group">
             <button type="button" class="btn-mini primary" onclick="${closePre}openReader('${item.id}', true)">&#128214; Baca</button>
             <button type="button" class="btn-mini primary-solid" onclick="${closePre}openReader('${item.id}', false)">&#9654; Lanjutkan${pct > 0 ? ' (' + pct + '%)' : ''}</button>
-            <button type="button" class="btn-mini accent" onclick="${closePre}openIllusModal('${item.id}')">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/20)</button>
+            <button type="button" class="btn-mini accent" onclick="${closePre}openIllusModal('${item.id}')">&#128444; Ilustrasi (${getChapterIllusCount(item.id)}/10)</button>
             <button type="button" class="btn-mini info" onclick="${closePre}editChapterItem('${item.id}')">Edit</button>
             <button type="button" class="btn-mini danger" onclick="${closePre}deleteChapterItem('${item.id}')">&times;</button>
           </div>
@@ -3096,10 +3275,34 @@
         `</div>`
       );
 
+      const explicitSlots = new Set();
+      paras.forEach(raw => {
+        const m = parseIllusParagraph(raw);
+        if (m) explicitSlots.add(m.slot);
+      });
+      const autoMap = computeAutoIllusPlacements(paras, item.id, explicitSlots);
+
       let alt = 0;
       const isChat = prefs.readMode === 'chat';
       const pagMode = isPaginatedMode();
+
+      const pushAutoSlotsAt = (idxPos, onlySlotOne = false) => {
+        const list = autoMap[idxPos];
+        if (!list) return;
+        list.forEach(aTrig => {
+          if (onlySlotOne && aTrig.slot !== '1') return;
+          if (!onlySlotOne && aTrig.slot === '1') return;
+          blocks.push({
+            html: buildPortraitIllusHtml(aTrig, item.id, idxPos, pagMode),
+            standalone: Boolean(pagMode)
+          });
+        });
+      };
+
       paras.forEach((raw, idx) => {
+        // Insert auto-placed Slot 1 right at opening (before paragraph 0)
+        if (idx === 0) pushAutoSlotsAt(0, true);
+
         const illusMatch = parseIllusParagraph(raw);
         if (illusMatch) {
           const hasImg = Boolean(getChapterIllusObj(item.id, illusMatch.slot));
@@ -3107,10 +3310,12 @@
             html: buildPortraitIllusHtml(illusMatch, item.id, idx, pagMode && hasImg),
             standalone: Boolean(pagMode && hasImg)
           });
+          pushAutoSlotsAt(idx, false);
           return;
         }
-        if (/^(\*{3,}|-{3,}|—{2,}|~{3,}|✦.*)$/.test(raw)) {
+        if (isSceneBreakLine(raw)) {
           blocks.push(`<p class="scene-break" data-pidx="${idx}">&#10022; &#10022; &#10022;</p>`);
+          pushAutoSlotsAt(idx, false);
           return;
         }
         const isDlg = isDialogueParagraph(raw);
@@ -3134,6 +3339,9 @@
         } else {
           blocks.push(`<p data-pidx="${idx}">${escapeHtml(raw)}</p>`);
         }
+
+        // Insert any remaining auto-placed scene illustration right after this paragraph
+        pushAutoSlotsAt(idx, false);
       });
       return blocks;
     }
@@ -3153,7 +3361,13 @@
       document.getElementById('rFontSizeLbl').textContent = `${prefs.fontSizePx}px`;
       const bCon = document.getElementById('btnRFitContain');
       const bCov = document.getElementById('btnRFitCover');
+      const bAp = document.getElementById('btnRAutoPlace');
       const bSk = document.getElementById('btnRSketchFilter');
+      if (bAp) {
+        const apOn = prefs.illusAutoPlace !== false;
+        bAp.classList.toggle('active', apOn);
+        bAp.innerHTML = `&#10024; Auto-Sebar: ${apOn ? 'ON' : 'OFF'}`;
+      }
       if (bCon) bCon.classList.toggle('active', prefs.illusFit !== 'cover');
       if (bCov) bCov.classList.toggle('active', prefs.illusFit === 'cover');
       if (bSk) {
@@ -3563,7 +3777,17 @@
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        let swReloaded = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController && !swReloaded) {
+            swReloaded = true;
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register('./sw.js').then(reg => {
+          if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+        }).catch(() => {});
       });
     }
 
